@@ -20,6 +20,7 @@ use Gs2Cdk\Guild\Model\TransactionSettingV2;
 use Gs2Cdk\Core\Model\NotificationSetting;
 use Gs2Cdk\Core\Model\ScriptSetting;
 use Gs2Cdk\Core\Model\LogSetting;
+use Gs2Cdk\Guild\Model\Enums\NamespaceEnableCollaborateChat;
 
 class NamespaceOptions {
     public ?string $description;
@@ -40,6 +41,8 @@ class NamespaceOptions {
     public ?ScriptSetting $leaveGuildScript;
     public ?ScriptSetting $changeRoleScript;
     public ?ScriptSetting $deleteGuildScript;
+    public ?NamespaceEnableCollaborateChat $enableCollaborateChat;
+    public ?string $collaborateChatNamespaceId;
     public ?LogSetting $logSetting;
     
     public function __construct(
@@ -60,6 +63,8 @@ class NamespaceOptions {
         ?ScriptSetting $leaveGuildScript = null,
         ?ScriptSetting $changeRoleScript = null,
         ?ScriptSetting $deleteGuildScript = null,
+        ?NamespaceEnableCollaborateChat $enableCollaborateChat = null,
+        ?string $collaborateChatNamespaceId = null,
         ?LogSetting $logSetting = null,
     ) {
         $this->description = $description;
@@ -79,6 +84,8 @@ class NamespaceOptions {
         $this->leaveGuildScript = $leaveGuildScript;
         $this->changeRoleScript = $changeRoleScript;
         $this->deleteGuildScript = $deleteGuildScript;
+        $this->enableCollaborateChat = $enableCollaborateChat;
+        $this->collaborateChatNamespaceId = $collaborateChatNamespaceId;
         $this->logSetting = $logSetting;
     }}
 

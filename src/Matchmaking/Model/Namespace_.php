@@ -33,6 +33,7 @@ use Gs2Cdk\Matchmaking\Model\Enums\NamespaceEnableDisconnectDetection;
 use Gs2Cdk\Matchmaking\Model\Enums\NamespaceCreateGatheringTriggerType;
 use Gs2Cdk\Matchmaking\Model\Enums\NamespaceCompleteMatchmakingTriggerType;
 use Gs2Cdk\Matchmaking\Model\Enums\NamespaceEnableCollaborateSeasonRating;
+use Gs2Cdk\Matchmaking\Model\Enums\NamespaceEnableCollaborateChat;
 
 use Gs2Cdk\Matchmaking\Model\Options\NamespaceOptions;
 
@@ -55,6 +56,8 @@ class Namespace_ extends CdkResource {
     private ?NamespaceEnableCollaborateSeasonRating $enableCollaborateSeasonRating = null;
     private ?string $collaborateSeasonRatingNamespaceId = null;
     private ?int $collaborateSeasonRatingTtl = null;
+    private ?NamespaceEnableCollaborateChat $enableCollaborateChat = null;
+    private ?string $collaborateChatNamespaceId = null;
     private ?ScriptSetting $changeRatingScript = null;
     private ?NotificationSetting $joinNotification = null;
     private ?NotificationSetting $leaveNotification = null;
@@ -88,6 +91,8 @@ class Namespace_ extends CdkResource {
         $this->enableCollaborateSeasonRating = $options?->enableCollaborateSeasonRating ?? null;
         $this->collaborateSeasonRatingNamespaceId = $options?->collaborateSeasonRatingNamespaceId ?? null;
         $this->collaborateSeasonRatingTtl = $options?->collaborateSeasonRatingTtl ?? null;
+        $this->enableCollaborateChat = $options?->enableCollaborateChat ?? null;
+        $this->collaborateChatNamespaceId = $options?->collaborateChatNamespaceId ?? null;
         $this->changeRatingScript = $options?->changeRatingScript ?? null;
         $this->joinNotification = $options?->joinNotification ?? null;
         $this->leaveNotification = $options?->leaveNotification ?? null;
@@ -163,6 +168,12 @@ class Namespace_ extends CdkResource {
         }
         if ($this->collaborateSeasonRatingTtl != null) {
             $properties["CollaborateSeasonRatingTtl"] = $this->collaborateSeasonRatingTtl;
+        }
+        if ($this->enableCollaborateChat != null) {
+            $properties["EnableCollaborateChat"] = $this->enableCollaborateChat;
+        }
+        if ($this->collaborateChatNamespaceId != null) {
+            $properties["CollaborateChatNamespaceId"] = $this->collaborateChatNamespaceId;
         }
         if ($this->changeRatingScript != null) {
             $properties["ChangeRatingScript"] = $this->changeRatingScript?->properties(

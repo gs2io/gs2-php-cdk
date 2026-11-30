@@ -24,6 +24,7 @@ use Gs2Cdk\Matchmaking\Model\Enums\NamespaceEnableDisconnectDetection;
 use Gs2Cdk\Matchmaking\Model\Enums\NamespaceCreateGatheringTriggerType;
 use Gs2Cdk\Matchmaking\Model\Enums\NamespaceCompleteMatchmakingTriggerType;
 use Gs2Cdk\Matchmaking\Model\Enums\NamespaceEnableCollaborateSeasonRating;
+use Gs2Cdk\Matchmaking\Model\Enums\NamespaceEnableCollaborateChat;
 
 class NamespaceOptions {
     public ?string $description;
@@ -42,6 +43,8 @@ class NamespaceOptions {
     public ?NamespaceEnableCollaborateSeasonRating $enableCollaborateSeasonRating;
     public ?string $collaborateSeasonRatingNamespaceId;
     public ?int $collaborateSeasonRatingTtl;
+    public ?NamespaceEnableCollaborateChat $enableCollaborateChat;
+    public ?string $collaborateChatNamespaceId;
     public ?ScriptSetting $changeRatingScript;
     public ?NotificationSetting $joinNotification;
     public ?NotificationSetting $leaveNotification;
@@ -65,6 +68,8 @@ class NamespaceOptions {
         ?NamespaceEnableCollaborateSeasonRating $enableCollaborateSeasonRating = null,
         ?string $collaborateSeasonRatingNamespaceId = null,
         ?int $collaborateSeasonRatingTtl = null,
+        ?NamespaceEnableCollaborateChat $enableCollaborateChat = null,
+        ?string $collaborateChatNamespaceId = null,
         ?ScriptSetting $changeRatingScript = null,
         ?NotificationSetting $joinNotification = null,
         ?NotificationSetting $leaveNotification = null,
@@ -87,6 +92,8 @@ class NamespaceOptions {
         $this->enableCollaborateSeasonRating = $enableCollaborateSeasonRating;
         $this->collaborateSeasonRatingNamespaceId = $collaborateSeasonRatingNamespaceId;
         $this->collaborateSeasonRatingTtl = $collaborateSeasonRatingTtl;
+        $this->enableCollaborateChat = $enableCollaborateChat;
+        $this->collaborateChatNamespaceId = $collaborateChatNamespaceId;
         $this->changeRatingScript = $changeRatingScript;
         $this->joinNotification = $joinNotification;
         $this->leaveNotification = $leaveNotification;

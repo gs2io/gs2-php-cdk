@@ -28,6 +28,7 @@ use Gs2Cdk\Core\Model\LogSetting;
 use Gs2Cdk\Guild\Ref\NamespaceRef;
 use Gs2Cdk\Guild\Model\CurrentMasterData;
 use Gs2Cdk\Guild\Model\GuildModel;
+use Gs2Cdk\Guild\Model\Enums\NamespaceEnableCollaborateChat;
 
 use Gs2Cdk\Guild\Model\Options\NamespaceOptions;
 
@@ -52,6 +53,8 @@ class Namespace_ extends CdkResource {
     private ?ScriptSetting $leaveGuildScript = null;
     private ?ScriptSetting $changeRoleScript = null;
     private ?ScriptSetting $deleteGuildScript = null;
+    private ?NamespaceEnableCollaborateChat $enableCollaborateChat = null;
+    private ?string $collaborateChatNamespaceId = null;
     private ?LogSetting $logSetting = null;
 
     public function __construct(
@@ -82,6 +85,8 @@ class Namespace_ extends CdkResource {
         $this->leaveGuildScript = $options?->leaveGuildScript ?? null;
         $this->changeRoleScript = $options?->changeRoleScript ?? null;
         $this->deleteGuildScript = $options?->deleteGuildScript ?? null;
+        $this->enableCollaborateChat = $options?->enableCollaborateChat ?? null;
+        $this->collaborateChatNamespaceId = $options?->collaborateChatNamespaceId ?? null;
         $this->logSetting = $options?->logSetting ?? null;
         $stack->addResource(
             $this,
@@ -171,6 +176,12 @@ class Namespace_ extends CdkResource {
         if ($this->deleteGuildScript != null) {
             $properties["DeleteGuildScript"] = $this->deleteGuildScript?->properties(
             );
+        }
+        if ($this->enableCollaborateChat != null) {
+            $properties["EnableCollaborateChat"] = $this->enableCollaborateChat;
+        }
+        if ($this->collaborateChatNamespaceId != null) {
+            $properties["CollaborateChatNamespaceId"] = $this->collaborateChatNamespaceId;
         }
         if ($this->logSetting != null) {
             $properties["LogSetting"] = $this->logSetting?->properties(
