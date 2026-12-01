@@ -16,13 +16,17 @@
  */
 namespace Gs2Cdk\Formation\Model\Options;
 use Gs2Cdk\Formation\Model\SlotModel;
+use Gs2Cdk\Formation\Model\Enums\FormModelEnableUniquePropertyId;
 
 class FormModelOptions {
     public ?string $metadata;
+    public ?string $uniquePropertyIdRegex;
     
     public function __construct(
         ?string $metadata = null,
+        ?string $uniquePropertyIdRegex = null,
     ) {
         $this->metadata = $metadata;
+        $this->uniquePropertyIdRegex = $uniquePropertyIdRegex;
     }}
 

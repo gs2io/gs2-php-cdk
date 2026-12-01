@@ -17,20 +17,60 @@
 namespace Gs2Cdk\Formation\Model;
 use Gs2Cdk\Formation\Model\SlotModel;
 use Gs2Cdk\Formation\Model\Options\PropertyFormModelOptions;
+use Gs2Cdk\Formation\Model\Options\PropertyFormModelEnableUniquePropertyIdIsEnableOptions;
+use Gs2Cdk\Formation\Model\Options\PropertyFormModelEnableUniquePropertyIdIsDisableOptions;
+use Gs2Cdk\Formation\Model\Enums\PropertyFormModelEnableUniquePropertyId;
 
 class PropertyFormModel {
     private string $name;
     private array $slots;
+    private PropertyFormModelEnableUniquePropertyId $enableUniquePropertyId;
     private ?string $metadata = null;
+    private ?string $uniquePropertyIdRegex = null;
 
     public function __construct(
         string $name,
         array $slots,
+        PropertyFormModelEnableUniquePropertyId $enableUniquePropertyId,
         ?PropertyFormModelOptions $options = null,
     ) {
         $this->name = $name;
         $this->slots = $slots;
+        $this->enableUniquePropertyId = $enableUniquePropertyId;
         $this->metadata = $options?->metadata ?? null;
+        $this->uniquePropertyIdRegex = $options?->uniquePropertyIdRegex ?? null;
+    }
+
+    public static function enableUniquePropertyIdIsEnable(
+        string $name,
+        array $slots,
+        ?PropertyFormModelEnableUniquePropertyIdIsEnableOptions $options = null,
+    ): PropertyFormModel {
+        return (new PropertyFormModel(
+            $name,
+            $slots,
+            PropertyFormModelEnableUniquePropertyId::ENABLE,
+            new PropertyFormModelOptions(
+                metadata: $options?->metadata,
+                uniquePropertyIdRegex: $options?->uniquePropertyIdRegex,
+            ),
+        ));
+    }
+
+    public static function enableUniquePropertyIdIsDisable(
+        string $name,
+        array $slots,
+        ?PropertyFormModelEnableUniquePropertyIdIsDisableOptions $options = null,
+    ): PropertyFormModel {
+        return (new PropertyFormModel(
+            $name,
+            $slots,
+            PropertyFormModelEnableUniquePropertyId::DISABLE,
+            new PropertyFormModelOptions(
+                metadata: $options?->metadata,
+                uniquePropertyIdRegex: $options?->uniquePropertyIdRegex,
+            ),
+        ));
     }
 
     public function properties(
@@ -51,6 +91,13 @@ class PropertyFormModel {
                 },
                 $this->slots
             );
+        }
+        if ($this->enableUniquePropertyId != null) {
+            $properties["enableUniquePropertyId"] = $this->enableUniquePropertyId?->toString(
+            );
+        }
+        if ($this->uniquePropertyIdRegex != null) {
+            $properties["uniquePropertyIdRegex"] = $this->uniquePropertyIdRegex;
         }
 
         return $properties;

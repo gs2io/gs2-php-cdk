@@ -17,20 +17,60 @@
 namespace Gs2Cdk\Formation\Model;
 use Gs2Cdk\Formation\Model\SlotModel;
 use Gs2Cdk\Formation\Model\Options\FormModelOptions;
+use Gs2Cdk\Formation\Model\Options\FormModelEnableUniquePropertyIdIsEnableOptions;
+use Gs2Cdk\Formation\Model\Options\FormModelEnableUniquePropertyIdIsDisableOptions;
+use Gs2Cdk\Formation\Model\Enums\FormModelEnableUniquePropertyId;
 
 class FormModel {
     private string $name;
     private array $slots;
+    private FormModelEnableUniquePropertyId $enableUniquePropertyId;
     private ?string $metadata = null;
+    private ?string $uniquePropertyIdRegex = null;
 
     public function __construct(
         string $name,
         array $slots,
+        FormModelEnableUniquePropertyId $enableUniquePropertyId,
         ?FormModelOptions $options = null,
     ) {
         $this->name = $name;
         $this->slots = $slots;
+        $this->enableUniquePropertyId = $enableUniquePropertyId;
         $this->metadata = $options?->metadata ?? null;
+        $this->uniquePropertyIdRegex = $options?->uniquePropertyIdRegex ?? null;
+    }
+
+    public static function enableUniquePropertyIdIsEnable(
+        string $name,
+        array $slots,
+        ?FormModelEnableUniquePropertyIdIsEnableOptions $options = null,
+    ): FormModel {
+        return (new FormModel(
+            $name,
+            $slots,
+            FormModelEnableUniquePropertyId::ENABLE,
+            new FormModelOptions(
+                metadata: $options?->metadata,
+                uniquePropertyIdRegex: $options?->uniquePropertyIdRegex,
+            ),
+        ));
+    }
+
+    public static function enableUniquePropertyIdIsDisable(
+        string $name,
+        array $slots,
+        ?FormModelEnableUniquePropertyIdIsDisableOptions $options = null,
+    ): FormModel {
+        return (new FormModel(
+            $name,
+            $slots,
+            FormModelEnableUniquePropertyId::DISABLE,
+            new FormModelOptions(
+                metadata: $options?->metadata,
+                uniquePropertyIdRegex: $options?->uniquePropertyIdRegex,
+            ),
+        ));
     }
 
     public function properties(
@@ -51,6 +91,13 @@ class FormModel {
                 },
                 $this->slots
             );
+        }
+        if ($this->enableUniquePropertyId != null) {
+            $properties["enableUniquePropertyId"] = $this->enableUniquePropertyId?->toString(
+            );
+        }
+        if ($this->uniquePropertyIdRegex != null) {
+            $properties["uniquePropertyIdRegex"] = $this->uniquePropertyIdRegex;
         }
 
         return $properties;
