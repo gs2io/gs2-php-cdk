@@ -22,15 +22,18 @@ use Gs2Cdk\Grade\Model\AcquireActionRate;
 class GradeModelOptions {
     public ?string $metadata;
     public ?array $defaultGrades;
+    public ?string $acquireExperienceSuffix;
     public ?array $acquireActionRates;
     
     public function __construct(
         ?string $metadata = null,
         ?array $defaultGrades = null,
+        ?string $acquireExperienceSuffix = null,
         ?array $acquireActionRates = null,
     ) {
         $this->metadata = $metadata;
         $this->defaultGrades = $defaultGrades;
+        $this->acquireExperienceSuffix = $acquireExperienceSuffix;
         $this->acquireActionRates = $acquireActionRates;
     }}
 

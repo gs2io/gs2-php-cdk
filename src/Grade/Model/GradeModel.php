@@ -26,6 +26,7 @@ class GradeModel {
     private array $gradeEntries;
     private ?string $metadata = null;
     private ?array $defaultGrades = null;
+    private ?string $acquireExperienceSuffix = null;
     private ?array $acquireActionRates = null;
 
     public function __construct(
@@ -39,6 +40,7 @@ class GradeModel {
         $this->gradeEntries = $gradeEntries;
         $this->metadata = $options?->metadata ?? null;
         $this->defaultGrades = $options?->defaultGrades ?? null;
+        $this->acquireExperienceSuffix = $options?->acquireExperienceSuffix ?? null;
         $this->acquireActionRates = $options?->acquireActionRates ?? null;
     }
 
@@ -63,6 +65,9 @@ class GradeModel {
         }
         if ($this->experienceModelId != null) {
             $properties["experienceModelId"] = $this->experienceModelId;
+        }
+        if ($this->acquireExperienceSuffix != null) {
+            $properties["acquireExperienceSuffix"] = $this->acquireExperienceSuffix;
         }
         if ($this->gradeEntries != null) {
             $properties["gradeEntries"] = array_map(
