@@ -16,17 +16,21 @@
  */
 namespace Gs2Cdk\Experience\Model\Options;
 use Gs2Cdk\Experience\Model\Threshold;
+use Gs2Cdk\Experience\Model\LevelSyncSetting;
 use Gs2Cdk\Experience\Model\AcquireActionRate;
 
 class ExperienceModelOptions {
     public ?string $metadata;
+    public ?LevelSyncSetting $levelSync;
     public ?array $acquireActionRates;
     
     public function __construct(
         ?string $metadata = null,
+        ?LevelSyncSetting $levelSync = null,
         ?array $acquireActionRates = null,
     ) {
         $this->metadata = $metadata;
+        $this->levelSync = $levelSync;
         $this->acquireActionRates = $acquireActionRates;
     }}
 

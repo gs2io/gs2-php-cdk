@@ -29,6 +29,7 @@ class MultiplyAcquireActionsByUserId extends AcquireAction {
         string $rateName,
         ?array $acquireActions = null,
         ?float $baseRate = null,
+        ?bool $useEffectiveRank = null,
         ?string $userId = "#{userId}",
     ) {
         $properties = [];
@@ -39,6 +40,7 @@ class MultiplyAcquireActionsByUserId extends AcquireAction {
         $properties["rateName"] = $rateName;
         $properties["acquireActions"] = $acquireActions;
         $properties["baseRate"] = $baseRate;
+        $properties["useEffectiveRank"] = $useEffectiveRank;
         $properties["userId"] = $userId;
 
         parent::__construct(

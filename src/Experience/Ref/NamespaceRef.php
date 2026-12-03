@@ -26,8 +26,11 @@ use Gs2Cdk\Experience\StampSheet\AddRankCapByUserId;
 use Gs2Cdk\Experience\StampSheet\SetRankCapByUserId;
 use Gs2Cdk\Experience\StampSheet\MultiplyAcquireActionsByUserId;
 use Gs2Cdk\Experience\Model\Array;
+use Gs2Cdk\Experience\StampSheet\AddLevelSyncCapacityByUserId;
+use Gs2Cdk\Experience\StampSheet\SetLevelSyncCapacityByUserId;
 use Gs2Cdk\Experience\StampSheet\SubExperienceByUserId;
 use Gs2Cdk\Experience\StampSheet\SubRankCapByUserId;
+use Gs2Cdk\Experience\StampSheet\SubLevelSyncCapacityByUserId;
 use Gs2Cdk\Experience\StampSheet\VerifyRankByUserId;
 use Gs2Cdk\Experience\StampSheet\VerifyRankCapByUserId;
 
@@ -117,6 +120,7 @@ class NamespaceRef {
         string $rateName,
         float $baseRate,
         ?array $acquireActions = null,
+        ?bool $useEffectiveRank = null,
         ?string $userId = "#{userId}",
     ): MultiplyAcquireActionsByUserId {
         return (new MultiplyAcquireActionsByUserId(
@@ -126,6 +130,33 @@ class NamespaceRef {
             $rateName,
             $baseRate,
             $acquireActions,
+            $useEffectiveRank,
+            $userId,
+        ));
+    }
+
+    public function addLevelSyncCapacity(
+        string $experienceName,
+        int $capacity,
+        ?string $userId = "#{userId}",
+    ): AddLevelSyncCapacityByUserId {
+        return (new AddLevelSyncCapacityByUserId(
+            $this->namespaceName,
+            $experienceName,
+            $capacity,
+            $userId,
+        ));
+    }
+
+    public function setLevelSyncCapacity(
+        string $experienceName,
+        int $capacity,
+        ?string $userId = "#{userId}",
+    ): SetLevelSyncCapacityByUserId {
+        return (new SetLevelSyncCapacityByUserId(
+            $this->namespaceName,
+            $experienceName,
+            $capacity,
             $userId,
         ));
     }
@@ -160,12 +191,26 @@ class NamespaceRef {
         ));
     }
 
+    public function subLevelSyncCapacity(
+        string $experienceName,
+        int $capacity,
+        ?string $userId = "#{userId}",
+    ): SubLevelSyncCapacityByUserId {
+        return (new SubLevelSyncCapacityByUserId(
+            $this->namespaceName,
+            $experienceName,
+            $capacity,
+            $userId,
+        ));
+    }
+
     public function verifyRank(
         string $experienceName,
         string $verifyType,
         string $propertyId,
         int $rankValue,
         bool $multiplyValueSpecifyingQuantity,
+        ?bool $useEffectiveRank = null,
         ?string $userId = "#{userId}",
     ): VerifyRankByUserId {
         return (new VerifyRankByUserId(
@@ -175,6 +220,7 @@ class NamespaceRef {
             $propertyId,
             $rankValue,
             $multiplyValueSpecifyingQuantity,
+            $useEffectiveRank,
             $userId,
         ));
     }

@@ -29,6 +29,7 @@ class VerifyRankByUserId extends VerifyAction {
         string $propertyId,
         ?int $rankValue = null,
         ?bool $multiplyValueSpecifyingQuantity = null,
+        ?bool $useEffectiveRank = null,
         ?string $userId = "#{userId}",
     ) {
         $properties = [];
@@ -39,6 +40,7 @@ class VerifyRankByUserId extends VerifyAction {
         $properties["propertyId"] = $propertyId;
         $properties["rankValue"] = $rankValue;
         $properties["multiplyValueSpecifyingQuantity"] = $multiplyValueSpecifyingQuantity;
+        $properties["useEffectiveRank"] = $useEffectiveRank;
         $properties["userId"] = $userId;
 
         parent::__construct(

@@ -16,6 +16,7 @@
  */
 namespace Gs2Cdk\Experience\Model;
 use Gs2Cdk\Experience\Model\Threshold;
+use Gs2Cdk\Experience\Model\LevelSyncSetting;
 use Gs2Cdk\Experience\Model\AcquireActionRate;
 use Gs2Cdk\Experience\Model\Options\ExperienceModelOptions;
 
@@ -26,6 +27,7 @@ class ExperienceModel {
     private int $maxRankCap;
     private Threshold $rankThreshold;
     private ?string $metadata = null;
+    private ?LevelSyncSetting $levelSync = null;
     private ?array $acquireActionRates = null;
 
     public function __construct(
@@ -42,6 +44,7 @@ class ExperienceModel {
         $this->maxRankCap = $maxRankCap;
         $this->rankThreshold = $rankThreshold;
         $this->metadata = $options?->metadata ?? null;
+        $this->levelSync = $options?->levelSync ?? null;
         $this->acquireActionRates = $options?->acquireActionRates ?? null;
     }
 
@@ -66,6 +69,10 @@ class ExperienceModel {
         }
         if ($this->rankThreshold != null) {
             $properties["rankThreshold"] = $this->rankThreshold?->properties(
+            );
+        }
+        if ($this->levelSync != null) {
+            $properties["levelSync"] = $this->levelSync?->properties(
             );
         }
         if ($this->acquireActionRates != null) {
