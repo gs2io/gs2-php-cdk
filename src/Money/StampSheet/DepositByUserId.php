@@ -27,6 +27,7 @@ class DepositByUserId extends AcquireAction {
         int $slot,
         float $price,
         int $count,
+        ?bool $ignoreBuff = null,
         ?string $userId = "#{userId}",
     ) {
         $properties = [];
@@ -35,6 +36,7 @@ class DepositByUserId extends AcquireAction {
         $properties["slot"] = $slot;
         $properties["price"] = $price;
         $properties["count"] = $count;
+        $properties["ignoreBuff"] = $ignoreBuff;
         $properties["userId"] = $userId;
 
         parent::__construct(

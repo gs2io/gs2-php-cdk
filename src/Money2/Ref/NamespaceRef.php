@@ -50,12 +50,14 @@ class NamespaceRef {
     public function deposit(
         int $slot,
         array $depositTransactions,
+        ?bool $ignoreBuff = null,
         ?string $userId = "#{userId}",
     ): DepositByUserId {
         return (new DepositByUserId(
             $this->namespaceName,
             $slot,
             $depositTransactions,
+            $ignoreBuff,
             $userId,
         ));
     }
@@ -64,6 +66,7 @@ class NamespaceRef {
         int $slot,
         int $withdrawCount,
         bool $paidOnly,
+        ?bool $ignoreBuff = null,
         ?string $userId = "#{userId}",
     ): WithdrawByUserId {
         return (new WithdrawByUserId(
@@ -71,6 +74,7 @@ class NamespaceRef {
             $slot,
             $withdrawCount,
             $paidOnly,
+            $ignoreBuff,
             $userId,
         ));
     }

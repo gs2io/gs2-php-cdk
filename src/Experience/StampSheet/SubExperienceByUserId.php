@@ -27,6 +27,7 @@ class SubExperienceByUserId extends ConsumeAction {
         string $experienceName,
         string $propertyId,
         ?int $experienceValue = null,
+        ?bool $ignoreBuff = null,
         ?string $userId = "#{userId}",
     ) {
         $properties = [];
@@ -35,6 +36,7 @@ class SubExperienceByUserId extends ConsumeAction {
         $properties["experienceName"] = $experienceName;
         $properties["propertyId"] = $propertyId;
         $properties["experienceValue"] = $experienceValue;
+        $properties["ignoreBuff"] = $ignoreBuff;
         $properties["userId"] = $userId;
 
         parent::__construct(

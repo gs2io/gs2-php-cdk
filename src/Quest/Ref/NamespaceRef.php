@@ -47,6 +47,7 @@ class NamespaceRef {
         string $questModelId,
         bool $force,
         ?array $config = null,
+        ?array $revertAcquireActions = null,
         ?string $userId = "#{userId}",
     ): CreateProgressByUserId {
         return (new CreateProgressByUserId(
@@ -54,6 +55,7 @@ class NamespaceRef {
             $questModelId,
             $force,
             $config,
+            $revertAcquireActions,
             $userId,
         ));
     }

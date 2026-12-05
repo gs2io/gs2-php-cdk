@@ -28,6 +28,7 @@ class CreateProgressByUserId extends AcquireAction {
         string $questModelId,
         ?bool $force = null,
         ?array $config = null,
+        ?array $revertAcquireActions = null,
         ?string $userId = "#{userId}",
     ) {
         $properties = [];
@@ -36,6 +37,7 @@ class CreateProgressByUserId extends AcquireAction {
         $properties["questModelId"] = $questModelId;
         $properties["force"] = $force;
         $properties["config"] = $config;
+        $properties["revertAcquireActions"] = $revertAcquireActions;
         $properties["userId"] = $userId;
 
         parent::__construct(

@@ -26,6 +26,7 @@ class ConsumeStaminaByUserId extends ConsumeAction {
         string $namespaceName,
         string $staminaName,
         int $consumeValue,
+        ?bool $ignoreBuff = null,
         ?string $userId = "#{userId}",
     ) {
         $properties = [];
@@ -33,6 +34,7 @@ class ConsumeStaminaByUserId extends ConsumeAction {
         $properties["namespaceName"] = $namespaceName;
         $properties["staminaName"] = $staminaName;
         $properties["consumeValue"] = $consumeValue;
+        $properties["ignoreBuff"] = $ignoreBuff;
         $properties["userId"] = $userId;
 
         parent::__construct(

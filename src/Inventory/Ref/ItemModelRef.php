@@ -46,6 +46,7 @@ class ItemModelRef {
         int $expiresAt,
         bool $createNewItemSet,
         ?string $itemSetName = null,
+        ?bool $ignoreBuff = null,
         ?string $userId = "#{userId}",
     ): AcquireItemSetByUserId {
         return (new AcquireItemSetByUserId(
@@ -56,6 +57,7 @@ class ItemModelRef {
             $expiresAt,
             $createNewItemSet,
             $itemSetName,
+            $ignoreBuff,
             $userId,
         ));
     }
@@ -108,6 +110,7 @@ class ItemModelRef {
     public function consumeItemSet(
         int $consumeCount,
         ?string $itemSetName = null,
+        ?bool $ignoreBuff = null,
         ?string $userId = "#{userId}",
     ): ConsumeItemSetByUserId {
         return (new ConsumeItemSetByUserId(
@@ -116,6 +119,7 @@ class ItemModelRef {
             $this->itemName,
             $consumeCount,
             $itemSetName,
+            $ignoreBuff,
             $userId,
         ));
     }

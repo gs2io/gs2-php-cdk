@@ -20,10 +20,14 @@ use Gs2Cdk\Quest\Model\Contents;
 use Gs2Cdk\Core\Model\VerifyAction;
 use Gs2Cdk\Core\Model\ConsumeAction;
 use Gs2Cdk\Quest\Model\Options\QuestModelOptions;
+use Gs2Cdk\Quest\Model\Options\QuestModelFailedAcquireActionsModeIsFixedOptions;
+use Gs2Cdk\Quest\Model\Options\QuestModelFailedAcquireActionsModeIsRevertOptions;
+use Gs2Cdk\Quest\Model\Enums\QuestModelFailedAcquireActionsMode;
 
 class QuestModel {
     private string $name;
     private array $contents;
+    private QuestModelFailedAcquireActionsMode $failedAcquireActionsMode;
     private ?string $metadata = null;
     private ?string $challengePeriodEventId = null;
     private ?array $firstCompleteAcquireActions = null;
@@ -35,10 +39,12 @@ class QuestModel {
     public function __construct(
         string $name,
         array $contents,
+        QuestModelFailedAcquireActionsMode $failedAcquireActionsMode,
         ?QuestModelOptions $options = null,
     ) {
         $this->name = $name;
         $this->contents = $contents;
+        $this->failedAcquireActionsMode = $failedAcquireActionsMode;
         $this->metadata = $options?->metadata ?? null;
         $this->challengePeriodEventId = $options?->challengePeriodEventId ?? null;
         $this->firstCompleteAcquireActions = $options?->firstCompleteAcquireActions ?? null;
@@ -46,6 +52,48 @@ class QuestModel {
         $this->consumeActions = $options?->consumeActions ?? null;
         $this->failedAcquireActions = $options?->failedAcquireActions ?? null;
         $this->premiseQuestNames = $options?->premiseQuestNames ?? null;
+    }
+
+    public static function failedAcquireActionsModeIsFixed(
+        string $name,
+        array $contents,
+        ?QuestModelFailedAcquireActionsModeIsFixedOptions $options = null,
+    ): QuestModel {
+        return (new QuestModel(
+            $name,
+            $contents,
+            QuestModelFailedAcquireActionsMode::FIXED,
+            new QuestModelOptions(
+                metadata: $options?->metadata,
+                challengePeriodEventId: $options?->challengePeriodEventId,
+                firstCompleteAcquireActions: $options?->firstCompleteAcquireActions,
+                verifyActions: $options?->verifyActions,
+                consumeActions: $options?->consumeActions,
+                failedAcquireActions: $options?->failedAcquireActions,
+                premiseQuestNames: $options?->premiseQuestNames,
+            ),
+        ));
+    }
+
+    public static function failedAcquireActionsModeIsRevert(
+        string $name,
+        array $contents,
+        ?QuestModelFailedAcquireActionsModeIsRevertOptions $options = null,
+    ): QuestModel {
+        return (new QuestModel(
+            $name,
+            $contents,
+            QuestModelFailedAcquireActionsMode::REVERT,
+            new QuestModelOptions(
+                metadata: $options?->metadata,
+                challengePeriodEventId: $options?->challengePeriodEventId,
+                firstCompleteAcquireActions: $options?->firstCompleteAcquireActions,
+                verifyActions: $options?->verifyActions,
+                consumeActions: $options?->consumeActions,
+                failedAcquireActions: $options?->failedAcquireActions,
+                premiseQuestNames: $options?->premiseQuestNames,
+            ),
+        ));
     }
 
     public function properties(
@@ -95,6 +143,10 @@ class QuestModel {
                     );
                 },
                 $this->consumeActions
+            );
+        }
+        if ($this->failedAcquireActionsMode != null) {
+            $properties["failedAcquireActionsMode"] = $this->failedAcquireActionsMode?->toString(
             );
         }
         if ($this->failedAcquireActions != null) {

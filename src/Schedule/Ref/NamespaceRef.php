@@ -39,6 +39,8 @@ class NamespaceRef {
         string $triggerStrategy,
         int $ttl,
         string $eventId,
+        int $triggeredAt,
+        int $expiresAt,
         ?string $userId = "#{userId}",
     ): TriggerByUserId {
         return (new TriggerByUserId(
@@ -47,6 +49,8 @@ class NamespaceRef {
             $triggerStrategy,
             $ttl,
             $eventId,
+            $triggeredAt,
+            $expiresAt,
             $userId,
         ));
     }

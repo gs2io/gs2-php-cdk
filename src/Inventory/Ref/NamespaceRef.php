@@ -111,6 +111,7 @@ class NamespaceRef {
         int $expiresAt,
         bool $createNewItemSet,
         ?string $itemSetName = null,
+        ?bool $ignoreBuff = null,
         ?string $userId = "#{userId}",
     ): AcquireItemSetByUserId {
         return (new AcquireItemSetByUserId(
@@ -121,6 +122,7 @@ class NamespaceRef {
             $expiresAt,
             $createNewItemSet,
             $itemSetName,
+            $ignoreBuff,
             $userId,
         ));
     }
@@ -179,12 +181,14 @@ class NamespaceRef {
     public function acquireSimpleItems(
         string $inventoryName,
         array $acquireCounts,
+        ?bool $ignoreBuff = null,
         ?string $userId = "#{userId}",
     ): AcquireSimpleItemsByUserId {
         return (new AcquireSimpleItemsByUserId(
             $this->namespaceName,
             $inventoryName,
             $acquireCounts,
+            $ignoreBuff,
             $userId,
         ));
     }
@@ -206,6 +210,7 @@ class NamespaceRef {
         string $inventoryName,
         string $itemName,
         string $acquireCount,
+        ?bool $ignoreBuff = null,
         ?string $userId = "#{userId}",
     ): AcquireBigItemByUserId {
         return (new AcquireBigItemByUserId(
@@ -213,6 +218,7 @@ class NamespaceRef {
             $inventoryName,
             $itemName,
             $acquireCount,
+            $ignoreBuff,
             $userId,
         ));
     }
@@ -237,6 +243,7 @@ class NamespaceRef {
         string $itemName,
         int $consumeCount,
         ?string $itemSetName = null,
+        ?bool $ignoreBuff = null,
         ?string $userId = "#{userId}",
     ): ConsumeItemSetByUserId {
         return (new ConsumeItemSetByUserId(
@@ -245,6 +252,7 @@ class NamespaceRef {
             $itemName,
             $consumeCount,
             $itemSetName,
+            $ignoreBuff,
             $userId,
         ));
     }
@@ -252,12 +260,14 @@ class NamespaceRef {
     public function consumeSimpleItems(
         string $inventoryName,
         array $consumeCounts,
+        ?bool $ignoreBuff = null,
         ?string $userId = "#{userId}",
     ): ConsumeSimpleItemsByUserId {
         return (new ConsumeSimpleItemsByUserId(
             $this->namespaceName,
             $inventoryName,
             $consumeCounts,
+            $ignoreBuff,
             $userId,
         ));
     }
@@ -266,6 +276,7 @@ class NamespaceRef {
         string $inventoryName,
         string $itemName,
         string $consumeCount,
+        ?bool $ignoreBuff = null,
         ?string $userId = "#{userId}",
     ): ConsumeBigItemByUserId {
         return (new ConsumeBigItemByUserId(
@@ -273,6 +284,7 @@ class NamespaceRef {
             $inventoryName,
             $itemName,
             $consumeCount,
+            $ignoreBuff,
             $userId,
         ));
     }

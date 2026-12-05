@@ -23,6 +23,7 @@ use Gs2Cdk\Inbox\Ref\MasterDataObjectRef;
 use Gs2Cdk\Inbox\StampSheet\SendMessageByUserId;
 use Gs2Cdk\Inbox\Model\Array;
 use Gs2Cdk\Inbox\Model\TimeSpan;
+use Gs2Cdk\Inbox\StampSheet\CloseMessageByUserId;
 use Gs2Cdk\Inbox\StampSheet\OpenMessageByUserId;
 use Gs2Cdk\Inbox\StampSheet\DeleteMessageByUserId;
 
@@ -57,6 +58,17 @@ class NamespaceRef {
             $readAcquireActions,
             $expiresAt,
             $expiresTimeSpan,
+            $userId,
+        ));
+    }
+
+    public function closeMessage(
+        string $messageName,
+        ?string $userId = "#{userId}",
+    ): CloseMessageByUserId {
+        return (new CloseMessageByUserId(
+            $this->namespaceName,
+            $messageName,
             $userId,
         ));
     }

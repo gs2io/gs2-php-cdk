@@ -27,6 +27,7 @@ class AcquireSimpleItemsByUserId extends AcquireAction {
         string $namespaceName,
         string $inventoryName,
         array $acquireCounts,
+        ?bool $ignoreBuff = null,
         ?string $userId = "#{userId}",
     ) {
         $properties = [];
@@ -34,6 +35,7 @@ class AcquireSimpleItemsByUserId extends AcquireAction {
         $properties["namespaceName"] = $namespaceName;
         $properties["inventoryName"] = $inventoryName;
         $properties["acquireCounts"] = $acquireCounts;
+        $properties["ignoreBuff"] = $ignoreBuff;
         $properties["userId"] = $userId;
 
         parent::__construct(

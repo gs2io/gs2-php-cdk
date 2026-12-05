@@ -90,6 +90,7 @@ class NamespaceRef {
         string $rateName,
         int $count,
         ?array $config = null,
+        ?array $revertAcquireActions = null,
         ?string $userId = "#{userId}",
     ): CreateAwaitByUserId {
         return (new CreateAwaitByUserId(
@@ -97,6 +98,7 @@ class NamespaceRef {
             $rateName,
             $count,
             $config,
+            $revertAcquireActions,
             $userId,
         ));
     }

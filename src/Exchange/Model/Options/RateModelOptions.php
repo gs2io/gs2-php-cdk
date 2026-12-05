@@ -19,6 +19,7 @@ use Gs2Cdk\Core\Model\VerifyAction;
 use Gs2Cdk\Core\Model\ConsumeAction;
 use Gs2Cdk\Core\Model\AcquireAction;
 use Gs2Cdk\Exchange\Model\Enums\RateModelTimingType;
+use Gs2Cdk\Exchange\Model\Enums\RateModelCancelMode;
 
 class RateModelOptions {
     public ?string $metadata;
@@ -26,6 +27,8 @@ class RateModelOptions {
     public ?array $consumeActions;
     public ?int $lockTime;
     public ?array $acquireActions;
+    public ?RateModelCancelMode $cancelMode;
+    public ?array $cancelAcquireActions;
     
     public function __construct(
         ?string $metadata = null,
@@ -33,11 +36,15 @@ class RateModelOptions {
         ?array $consumeActions = null,
         ?int $lockTime = null,
         ?array $acquireActions = null,
+        ?RateModelCancelMode $cancelMode = null,
+        ?array $cancelAcquireActions = null,
     ) {
         $this->metadata = $metadata;
         $this->verifyActions = $verifyActions;
         $this->consumeActions = $consumeActions;
         $this->lockTime = $lockTime;
         $this->acquireActions = $acquireActions;
+        $this->cancelMode = $cancelMode;
+        $this->cancelAcquireActions = $cancelAcquireActions;
     }}
 

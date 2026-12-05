@@ -82,6 +82,7 @@ class InventoryModelRef {
         int $expiresAt,
         bool $createNewItemSet,
         ?string $itemSetName = null,
+        ?bool $ignoreBuff = null,
         ?string $userId = "#{userId}",
     ): AcquireItemSetByUserId {
         return (new AcquireItemSetByUserId(
@@ -92,6 +93,7 @@ class InventoryModelRef {
             $expiresAt,
             $createNewItemSet,
             $itemSetName,
+            $ignoreBuff,
             $userId,
         ));
     }
@@ -148,6 +150,7 @@ class InventoryModelRef {
         string $itemName,
         int $consumeCount,
         ?string $itemSetName = null,
+        ?bool $ignoreBuff = null,
         ?string $userId = "#{userId}",
     ): ConsumeItemSetByUserId {
         return (new ConsumeItemSetByUserId(
@@ -156,6 +159,7 @@ class InventoryModelRef {
             $itemName,
             $consumeCount,
             $itemSetName,
+            $ignoreBuff,
             $userId,
         ));
     }

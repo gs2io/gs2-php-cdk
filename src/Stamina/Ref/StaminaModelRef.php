@@ -45,12 +45,14 @@ class StaminaModelRef {
 
     public function recoverStamina(
         int $recoverValue,
+        ?bool $ignoreBuff = null,
         ?string $userId = "#{userId}",
     ): RecoverStaminaByUserId {
         return (new RecoverStaminaByUserId(
             $this->namespaceName,
             $this->staminaName,
             $recoverValue,
+            $ignoreBuff,
             $userId,
         ));
     }
@@ -117,12 +119,14 @@ class StaminaModelRef {
 
     public function consumeStamina(
         int $consumeValue,
+        ?bool $ignoreBuff = null,
         ?string $userId = "#{userId}",
     ): ConsumeStaminaByUserId {
         return (new ConsumeStaminaByUserId(
             $this->namespaceName,
             $this->staminaName,
             $consumeValue,
+            $ignoreBuff,
             $userId,
         ));
     }

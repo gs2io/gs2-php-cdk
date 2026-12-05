@@ -41,12 +41,14 @@ class SimpleItemModelRef {
 
     public function acquireSimpleItems(
         array $acquireCounts,
+        ?bool $ignoreBuff = null,
         ?string $userId = "#{userId}",
     ): AcquireSimpleItemsByUserId {
         return (new AcquireSimpleItemsByUserId(
             $this->namespaceName,
             $this->inventoryName,
             $acquireCounts,
+            $ignoreBuff,
             $userId,
         ));
     }
@@ -65,12 +67,14 @@ class SimpleItemModelRef {
 
     public function consumeSimpleItems(
         array $consumeCounts,
+        ?bool $ignoreBuff = null,
         ?string $userId = "#{userId}",
     ): ConsumeSimpleItemsByUserId {
         return (new ConsumeSimpleItemsByUserId(
             $this->namespaceName,
             $this->inventoryName,
             $consumeCounts,
+            $ignoreBuff,
             $userId,
         ));
     }

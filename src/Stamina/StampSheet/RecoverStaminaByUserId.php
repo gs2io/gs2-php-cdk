@@ -26,6 +26,7 @@ class RecoverStaminaByUserId extends AcquireAction {
         string $namespaceName,
         string $staminaName,
         int $recoverValue,
+        ?bool $ignoreBuff = null,
         ?string $userId = "#{userId}",
     ) {
         $properties = [];
@@ -33,6 +34,7 @@ class RecoverStaminaByUserId extends AcquireAction {
         $properties["namespaceName"] = $namespaceName;
         $properties["staminaName"] = $staminaName;
         $properties["recoverValue"] = $recoverValue;
+        $properties["ignoreBuff"] = $ignoreBuff;
         $properties["userId"] = $userId;
 
         parent::__construct(

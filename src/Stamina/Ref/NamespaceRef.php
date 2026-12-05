@@ -54,12 +54,14 @@ class NamespaceRef {
     public function recoverStamina(
         string $staminaName,
         int $recoverValue,
+        ?bool $ignoreBuff = null,
         ?string $userId = "#{userId}",
     ): RecoverStaminaByUserId {
         return (new RecoverStaminaByUserId(
             $this->namespaceName,
             $staminaName,
             $recoverValue,
+            $ignoreBuff,
             $userId,
         ));
     }
@@ -132,12 +134,14 @@ class NamespaceRef {
     public function consumeStamina(
         string $staminaName,
         int $consumeValue,
+        ?bool $ignoreBuff = null,
         ?string $userId = "#{userId}",
     ): ConsumeStaminaByUserId {
         return (new ConsumeStaminaByUserId(
             $this->namespaceName,
             $staminaName,
             $consumeValue,
+            $ignoreBuff,
             $userId,
         ));
     }

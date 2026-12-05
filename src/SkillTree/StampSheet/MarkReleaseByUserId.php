@@ -26,6 +26,7 @@ class MarkReleaseByUserId extends AcquireAction {
         string $namespaceName,
         string $propertyId,
         array $nodeModelNames,
+        ?array $revertAcquireActions = null,
         ?string $userId = "#{userId}",
     ) {
         $properties = [];
@@ -33,6 +34,7 @@ class MarkReleaseByUserId extends AcquireAction {
         $properties["namespaceName"] = $namespaceName;
         $properties["propertyId"] = $propertyId;
         $properties["nodeModelNames"] = $nodeModelNames;
+        $properties["revertAcquireActions"] = $revertAcquireActions;
         $properties["userId"] = $userId;
 
         parent::__construct(

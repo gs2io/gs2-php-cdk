@@ -19,21 +19,25 @@ use Gs2Cdk\Core\Model\VerifyAction;
 use Gs2Cdk\Core\Model\ConsumeAction;
 use Gs2Cdk\Core\Model\AcquireAction;
 use Gs2Cdk\Exchange\Model\Enums\RateModelTimingType;
+use Gs2Cdk\Exchange\Model\Enums\RateModelCancelMode;
 
 class RateModelTimingTypeIsImmediateOptions {
     public ?string $metadata;
     public ?array $verifyActions;
     public ?array $consumeActions;
     public ?array $acquireActions;
+    public ?array $cancelAcquireActions;
     
     public function __construct(
         ?string $metadata = null,
         ?array $verifyActions = null,
         ?array $consumeActions = null,
         ?array $acquireActions = null,
+        ?array $cancelAcquireActions = null,
     ) {
         $this->metadata = $metadata;
         $this->verifyActions = $verifyActions;
         $this->consumeActions = $consumeActions;
         $this->acquireActions = $acquireActions;
+        $this->cancelAcquireActions = $cancelAcquireActions;
     }}

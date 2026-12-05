@@ -27,6 +27,7 @@ class AcquireBigItemByUserId extends AcquireAction {
         string $inventoryName,
         string $itemName,
         string $acquireCount,
+        ?bool $ignoreBuff = null,
         ?string $userId = "#{userId}",
     ) {
         $properties = [];
@@ -35,6 +36,7 @@ class AcquireBigItemByUserId extends AcquireAction {
         $properties["inventoryName"] = $inventoryName;
         $properties["itemName"] = $itemName;
         $properties["acquireCount"] = $acquireCount;
+        $properties["ignoreBuff"] = $ignoreBuff;
         $properties["userId"] = $userId;
 
         parent::__construct(

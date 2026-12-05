@@ -49,6 +49,7 @@ class BigInventoryModelRef {
     public function acquireBigItem(
         string $itemName,
         string $acquireCount,
+        ?bool $ignoreBuff = null,
         ?string $userId = "#{userId}",
     ): AcquireBigItemByUserId {
         return (new AcquireBigItemByUserId(
@@ -56,6 +57,7 @@ class BigInventoryModelRef {
             $this->inventoryName,
             $itemName,
             $acquireCount,
+            $ignoreBuff,
             $userId,
         ));
     }
@@ -77,6 +79,7 @@ class BigInventoryModelRef {
     public function consumeBigItem(
         string $itemName,
         string $consumeCount,
+        ?bool $ignoreBuff = null,
         ?string $userId = "#{userId}",
     ): ConsumeBigItemByUserId {
         return (new ConsumeBigItemByUserId(
@@ -84,6 +87,7 @@ class BigInventoryModelRef {
             $this->inventoryName,
             $itemName,
             $consumeCount,
+            $ignoreBuff,
             $userId,
         ));
     }

@@ -28,6 +28,7 @@ class CreateAwaitByUserId extends AcquireAction {
         string $rateName,
         ?int $count = null,
         ?array $config = null,
+        ?array $revertAcquireActions = null,
         ?string $userId = "#{userId}",
     ) {
         $properties = [];
@@ -36,6 +37,7 @@ class CreateAwaitByUserId extends AcquireAction {
         $properties["rateName"] = $rateName;
         $properties["count"] = $count;
         $properties["config"] = $config;
+        $properties["revertAcquireActions"] = $revertAcquireActions;
         $properties["userId"] = $userId;
 
         parent::__construct(

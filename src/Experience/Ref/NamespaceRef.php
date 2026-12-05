@@ -57,6 +57,7 @@ class NamespaceRef {
         string $propertyId,
         int $experienceValue,
         ?bool $truncateExperienceWhenRankUp = null,
+        ?bool $ignoreBuff = null,
         ?string $userId = "#{userId}",
     ): AddExperienceByUserId {
         return (new AddExperienceByUserId(
@@ -65,6 +66,7 @@ class NamespaceRef {
             $propertyId,
             $experienceValue,
             $truncateExperienceWhenRankUp,
+            $ignoreBuff,
             $userId,
         ));
     }
@@ -165,6 +167,7 @@ class NamespaceRef {
         string $experienceName,
         string $propertyId,
         int $experienceValue,
+        ?bool $ignoreBuff = null,
         ?string $userId = "#{userId}",
     ): SubExperienceByUserId {
         return (new SubExperienceByUserId(
@@ -172,6 +175,7 @@ class NamespaceRef {
             $experienceName,
             $propertyId,
             $experienceValue,
+            $ignoreBuff,
             $userId,
         ));
     }

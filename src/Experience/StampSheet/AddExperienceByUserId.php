@@ -28,6 +28,7 @@ class AddExperienceByUserId extends AcquireAction {
         string $propertyId,
         ?int $experienceValue = null,
         ?bool $truncateExperienceWhenRankUp = null,
+        ?bool $ignoreBuff = null,
         ?string $userId = "#{userId}",
     ) {
         $properties = [];
@@ -37,6 +38,7 @@ class AddExperienceByUserId extends AcquireAction {
         $properties["propertyId"] = $propertyId;
         $properties["experienceValue"] = $experienceValue;
         $properties["truncateExperienceWhenRankUp"] = $truncateExperienceWhenRankUp;
+        $properties["ignoreBuff"] = $ignoreBuff;
         $properties["userId"] = $userId;
 
         parent::__construct(

@@ -36,6 +36,7 @@ class NamespaceRef {
         int $slot,
         float $price,
         int $count,
+        ?bool $ignoreBuff = null,
         ?string $userId = "#{userId}",
     ): DepositByUserId {
         return (new DepositByUserId(
@@ -43,6 +44,7 @@ class NamespaceRef {
             $slot,
             $price,
             $count,
+            $ignoreBuff,
             $userId,
         ));
     }
@@ -62,6 +64,7 @@ class NamespaceRef {
         int $slot,
         int $count,
         bool $paidOnly,
+        ?bool $ignoreBuff = null,
         ?string $userId = "#{userId}",
     ): WithdrawByUserId {
         return (new WithdrawByUserId(
@@ -69,6 +72,7 @@ class NamespaceRef {
             $slot,
             $count,
             $paidOnly,
+            $ignoreBuff,
             $userId,
         ));
     }

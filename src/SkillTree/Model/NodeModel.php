@@ -17,30 +17,24 @@
 namespace Gs2Cdk\SkillTree\Model;
 use Gs2Cdk\Core\Model\VerifyAction;
 use Gs2Cdk\Core\Model\ConsumeAction;
-use Gs2Cdk\Core\Model\AcquireAction;
 use Gs2Cdk\SkillTree\Model\Options\NodeModelOptions;
 
 class NodeModel {
     private string $name;
     private array $releaseConsumeActions;
-    private float $restrainReturnRate;
     private ?string $metadata = null;
     private ?array $releaseVerifyActions = null;
-    private ?array $returnAcquireActions = null;
     private ?array $premiseNodeNames = null;
 
     public function __construct(
         string $name,
         array $releaseConsumeActions,
-        float $restrainReturnRate,
         ?NodeModelOptions $options = null,
     ) {
         $this->name = $name;
         $this->releaseConsumeActions = $releaseConsumeActions;
-        $this->restrainReturnRate = $restrainReturnRate;
         $this->metadata = $options?->metadata ?? null;
         $this->releaseVerifyActions = $options?->releaseVerifyActions ?? null;
-        $this->returnAcquireActions = $options?->returnAcquireActions ?? null;
         $this->premiseNodeNames = $options?->premiseNodeNames ?? null;
     }
 
@@ -71,9 +65,6 @@ class NodeModel {
                 },
                 $this->releaseConsumeActions
             );
-        }
-        if ($this->restrainReturnRate != null) {
-            $properties["restrainReturnRate"] = $this->restrainReturnRate;
         }
         if ($this->premiseNodeNames != null) {
             $properties["premiseNodeNames"] = $this->premiseNodeNames;

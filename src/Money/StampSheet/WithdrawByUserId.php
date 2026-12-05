@@ -27,6 +27,7 @@ class WithdrawByUserId extends ConsumeAction {
         int $slot,
         int $count,
         ?bool $paidOnly = null,
+        ?bool $ignoreBuff = null,
         ?string $userId = "#{userId}",
     ) {
         $properties = [];
@@ -35,6 +36,7 @@ class WithdrawByUserId extends ConsumeAction {
         $properties["slot"] = $slot;
         $properties["count"] = $count;
         $properties["paidOnly"] = $paidOnly;
+        $properties["ignoreBuff"] = $ignoreBuff;
         $properties["userId"] = $userId;
 
         parent::__construct(

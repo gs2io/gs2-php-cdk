@@ -22,6 +22,8 @@ use Gs2Cdk\Ranking2\Ref\GlobalRankingModelRef;
 use Gs2Cdk\Ranking2\Ref\SubscribeRankingModelRef;
 use Gs2Cdk\Ranking2\Ref\ClusterRankingModelRef;
 use Gs2Cdk\Ranking2\Ref\MasterDataObjectRef;
+use Gs2Cdk\Ranking2\StampSheet\DeleteGlobalRankingReceivedRewardByUserId;
+use Gs2Cdk\Ranking2\StampSheet\DeleteClusterRankingReceivedRewardByUserId;
 use Gs2Cdk\Ranking2\StampSheet\CreateGlobalRankingReceivedRewardByUserId;
 use Gs2Cdk\Ranking2\StampSheet\CreateClusterRankingReceivedRewardByUserId;
 use Gs2Cdk\Ranking2\StampSheet\VerifyGlobalRankingScoreByUserId;
@@ -61,6 +63,34 @@ class NamespaceRef {
         return (new ClusterRankingModelRef(
             $this->namespaceName,
             $rankingName,
+        ));
+    }
+
+    public function deleteGlobalRankingReceivedReward(
+        string $rankingName,
+        int $season,
+        ?string $userId = "#{userId}",
+    ): DeleteGlobalRankingReceivedRewardByUserId {
+        return (new DeleteGlobalRankingReceivedRewardByUserId(
+            $this->namespaceName,
+            $rankingName,
+            $season,
+            $userId,
+        ));
+    }
+
+    public function deleteClusterRankingReceivedReward(
+        string $rankingName,
+        string $clusterName,
+        int $season,
+        ?string $userId = "#{userId}",
+    ): DeleteClusterRankingReceivedRewardByUserId {
+        return (new DeleteClusterRankingReceivedRewardByUserId(
+            $this->namespaceName,
+            $rankingName,
+            $clusterName,
+            $season,
+            $userId,
         ));
     }
 

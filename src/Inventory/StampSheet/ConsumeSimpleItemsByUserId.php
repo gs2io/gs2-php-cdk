@@ -27,6 +27,7 @@ class ConsumeSimpleItemsByUserId extends ConsumeAction {
         string $namespaceName,
         string $inventoryName,
         array $consumeCounts,
+        ?bool $ignoreBuff = null,
         ?string $userId = "#{userId}",
     ) {
         $properties = [];
@@ -34,6 +35,7 @@ class ConsumeSimpleItemsByUserId extends ConsumeAction {
         $properties["namespaceName"] = $namespaceName;
         $properties["inventoryName"] = $inventoryName;
         $properties["consumeCounts"] = $consumeCounts;
+        $properties["ignoreBuff"] = $ignoreBuff;
         $properties["userId"] = $userId;
 
         parent::__construct(

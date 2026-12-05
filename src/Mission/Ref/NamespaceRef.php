@@ -22,9 +22,9 @@ use Gs2Cdk\Mission\Ref\MissionGroupModelRef;
 use Gs2Cdk\Mission\Ref\CounterModelRef;
 use Gs2Cdk\Mission\Ref\MasterDataObjectRef;
 use Gs2Cdk\Mission\StampSheet\RevertReceiveByUserId;
+use Gs2Cdk\Mission\StampSheet\BatchRevertReceiveByUserId;
 use Gs2Cdk\Mission\StampSheet\IncreaseCounterByUserId;
 use Gs2Cdk\Mission\StampSheet\SetCounterByUserId;
-use Gs2Cdk\Mission\Model\ScopedValue;
 use Gs2Cdk\Mission\StampSheet\ReceiveByUserId;
 use Gs2Cdk\Mission\StampSheet\BatchReceiveByUserId;
 use Gs2Cdk\Mission\StampSheet\DecreaseCounterByUserId;
@@ -68,6 +68,19 @@ class NamespaceRef {
             $this->namespaceName,
             $missionGroupName,
             $missionTaskName,
+            $userId,
+        ));
+    }
+
+    public function batchRevertReceive(
+        string $missionGroupName,
+        array $missionTaskNames,
+        ?string $userId = "#{userId}",
+    ): BatchRevertReceiveByUserId {
+        return (new BatchRevertReceiveByUserId(
+            $this->namespaceName,
+            $missionGroupName,
+            $missionTaskNames,
             $userId,
         ));
     }

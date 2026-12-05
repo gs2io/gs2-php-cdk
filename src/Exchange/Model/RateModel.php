@@ -21,7 +21,11 @@ use Gs2Cdk\Core\Model\AcquireAction;
 use Gs2Cdk\Exchange\Model\Options\RateModelOptions;
 use Gs2Cdk\Exchange\Model\Options\RateModelTimingTypeIsImmediateOptions;
 use Gs2Cdk\Exchange\Model\Options\RateModelTimingTypeIsAwaitOptions;
+use Gs2Cdk\Exchange\Model\Options\RateModelCancelModeIsDisabledOptions;
+use Gs2Cdk\Exchange\Model\Options\RateModelCancelModeIsFixedOptions;
+use Gs2Cdk\Exchange\Model\Options\RateModelCancelModeIsRevertOptions;
 use Gs2Cdk\Exchange\Model\Enums\RateModelTimingType;
+use Gs2Cdk\Exchange\Model\Enums\RateModelCancelMode;
 
 class RateModel {
     private string $name;
@@ -31,6 +35,8 @@ class RateModel {
     private ?array $consumeActions = null;
     private ?int $lockTime = null;
     private ?array $acquireActions = null;
+    private ?RateModelCancelMode $cancelMode = null;
+    private ?array $cancelAcquireActions = null;
 
     public function __construct(
         string $name,
@@ -44,6 +50,8 @@ class RateModel {
         $this->consumeActions = $options?->consumeActions ?? null;
         $this->lockTime = $options?->lockTime ?? null;
         $this->acquireActions = $options?->acquireActions ?? null;
+        $this->cancelMode = $options?->cancelMode ?? null;
+        $this->cancelAcquireActions = $options?->cancelAcquireActions ?? null;
     }
 
     public static function timingTypeIsImmediate(
@@ -58,6 +66,7 @@ class RateModel {
                 verifyActions: $options?->verifyActions,
                 consumeActions: $options?->consumeActions,
                 acquireActions: $options?->acquireActions,
+                cancelAcquireActions: $options?->cancelAcquireActions,
             ),
         ));
     }
@@ -65,6 +74,7 @@ class RateModel {
     public static function timingTypeIsAwait(
         string $name,
         int $lockTime,
+        RateModelCancelMode $cancelMode,
         ?RateModelTimingTypeIsAwaitOptions $options = null,
     ): RateModel {
         return (new RateModel(
@@ -72,10 +82,66 @@ class RateModel {
             RateModelTimingType::AWAIT,
             new RateModelOptions(
                 lockTime: $lockTime,
+                cancelMode: $cancelMode,
                 metadata: $options?->metadata,
                 verifyActions: $options?->verifyActions,
                 consumeActions: $options?->consumeActions,
                 acquireActions: $options?->acquireActions,
+                cancelAcquireActions: $options?->cancelAcquireActions,
+            ),
+        ));
+    }
+
+    public static function cancelModeIsDisabled(
+        string $name,
+        RateModelTimingType $timingType,
+        ?RateModelCancelModeIsDisabledOptions $options = null,
+    ): RateModel {
+        return (new RateModel(
+            $name,
+            $timingType,
+            new RateModelOptions(
+                metadata: $options?->metadata,
+                verifyActions: $options?->verifyActions,
+                consumeActions: $options?->consumeActions,
+                acquireActions: $options?->acquireActions,
+                cancelAcquireActions: $options?->cancelAcquireActions,
+            ),
+        ));
+    }
+
+    public static function cancelModeIsFixed(
+        string $name,
+        RateModelTimingType $timingType,
+        ?RateModelCancelModeIsFixedOptions $options = null,
+    ): RateModel {
+        return (new RateModel(
+            $name,
+            $timingType,
+            new RateModelOptions(
+                metadata: $options?->metadata,
+                verifyActions: $options?->verifyActions,
+                consumeActions: $options?->consumeActions,
+                acquireActions: $options?->acquireActions,
+                cancelAcquireActions: $options?->cancelAcquireActions,
+            ),
+        ));
+    }
+
+    public static function cancelModeIsRevert(
+        string $name,
+        RateModelTimingType $timingType,
+        ?RateModelCancelModeIsRevertOptions $options = null,
+    ): RateModel {
+        return (new RateModel(
+            $name,
+            $timingType,
+            new RateModelOptions(
+                metadata: $options?->metadata,
+                verifyActions: $options?->verifyActions,
+                consumeActions: $options?->consumeActions,
+                acquireActions: $options?->acquireActions,
+                cancelAcquireActions: $options?->cancelAcquireActions,
             ),
         ));
     }
@@ -122,6 +188,19 @@ class RateModel {
                     );
                 },
                 $this->acquireActions
+            );
+        }
+        if ($this->cancelMode != null) {
+            $properties["cancelMode"] = $this->cancelMode?->toString(
+            );
+        }
+        if ($this->cancelAcquireActions != null) {
+            $properties["cancelAcquireActions"] = array_map(
+                function ($v) {
+                    return $v->properties(
+                    );
+                },
+                $this->cancelAcquireActions
             );
         }
 

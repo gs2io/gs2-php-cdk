@@ -21,7 +21,7 @@ use Gs2Cdk\Core\Func\Join;
 use Gs2Cdk\SkillTree\Ref\NodeModelRef;
 use Gs2Cdk\SkillTree\Ref\MasterDataObjectRef;
 use Gs2Cdk\SkillTree\StampSheet\MarkReleaseByUserId;
-use Gs2Cdk\SkillTree\StampSheet\MarkRestrainByUserId;
+use Gs2Cdk\SkillTree\StampSheet\MarkResetByUserId;
 use Gs2Cdk\SkillTree\StampSheet\VerifyStatusByUserId;
 
 class NamespaceRef {
@@ -45,25 +45,25 @@ class NamespaceRef {
     public function markRelease(
         string $propertyId,
         array $nodeModelNames,
+        ?array $revertAcquireActions = null,
         ?string $userId = "#{userId}",
     ): MarkReleaseByUserId {
         return (new MarkReleaseByUserId(
             $this->namespaceName,
             $propertyId,
             $nodeModelNames,
+            $revertAcquireActions,
             $userId,
         ));
     }
 
-    public function markRestrain(
+    public function markReset(
         string $propertyId,
-        array $nodeModelNames,
         ?string $userId = "#{userId}",
-    ): MarkRestrainByUserId {
-        return (new MarkRestrainByUserId(
+    ): MarkResetByUserId {
+        return (new MarkResetByUserId(
             $this->namespaceName,
             $propertyId,
-            $nodeModelNames,
             $userId,
         ));
     }

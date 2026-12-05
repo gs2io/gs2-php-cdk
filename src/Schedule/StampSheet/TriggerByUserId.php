@@ -28,6 +28,8 @@ class TriggerByUserId extends AcquireAction {
         string $triggerStrategy,
         ?int $ttl = null,
         ?string $eventId = null,
+        ?int $triggeredAt = null,
+        ?int $expiresAt = null,
         ?string $userId = "#{userId}",
     ) {
         $properties = [];
@@ -37,6 +39,8 @@ class TriggerByUserId extends AcquireAction {
         $properties["triggerStrategy"] = $triggerStrategy;
         $properties["ttl"] = $ttl;
         $properties["eventId"] = $eventId;
+        $properties["triggeredAt"] = $triggeredAt;
+        $properties["expiresAt"] = $expiresAt;
         $properties["userId"] = $userId;
 
         parent::__construct(

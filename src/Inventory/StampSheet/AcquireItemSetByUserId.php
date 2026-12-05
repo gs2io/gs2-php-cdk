@@ -30,6 +30,7 @@ class AcquireItemSetByUserId extends AcquireAction {
         ?int $expiresAt = null,
         ?bool $createNewItemSet = null,
         ?string $itemSetName = null,
+        ?bool $ignoreBuff = null,
         ?string $userId = "#{userId}",
     ) {
         $properties = [];
@@ -41,6 +42,7 @@ class AcquireItemSetByUserId extends AcquireAction {
         $properties["expiresAt"] = $expiresAt;
         $properties["createNewItemSet"] = $createNewItemSet;
         $properties["itemSetName"] = $itemSetName;
+        $properties["ignoreBuff"] = $ignoreBuff;
         $properties["userId"] = $userId;
 
         parent::__construct(

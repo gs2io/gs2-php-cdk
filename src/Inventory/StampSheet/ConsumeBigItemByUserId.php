@@ -27,6 +27,7 @@ class ConsumeBigItemByUserId extends ConsumeAction {
         string $inventoryName,
         string $itemName,
         string $consumeCount,
+        ?bool $ignoreBuff = null,
         ?string $userId = "#{userId}",
     ) {
         $properties = [];
@@ -35,6 +36,7 @@ class ConsumeBigItemByUserId extends ConsumeAction {
         $properties["inventoryName"] = $inventoryName;
         $properties["itemName"] = $itemName;
         $properties["consumeCount"] = $consumeCount;
+        $properties["ignoreBuff"] = $ignoreBuff;
         $properties["userId"] = $userId;
 
         parent::__construct(
