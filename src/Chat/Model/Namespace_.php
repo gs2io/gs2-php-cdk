@@ -40,6 +40,7 @@ class Namespace_ extends CdkResource {
     private ?TransactionSettingV2 $transactionSettingV2 = null;
     private ?bool $allowCreateRoom = null;
     private ?int $messageLifeTimeDays = null;
+    private ?bool $enableBackendPostBan = null;
     private ?ScriptSetting $postMessageScript = null;
     private ?ScriptSetting $createRoomScript = null;
     private ?ScriptSetting $deleteRoomScript = null;
@@ -64,6 +65,7 @@ class Namespace_ extends CdkResource {
         $this->transactionSettingV2 = $options?->transactionSettingV2 ?? null;
         $this->allowCreateRoom = $options?->allowCreateRoom ?? null;
         $this->messageLifeTimeDays = $options?->messageLifeTimeDays ?? null;
+        $this->enableBackendPostBan = $options?->enableBackendPostBan ?? null;
         $this->postMessageScript = $options?->postMessageScript ?? null;
         $this->createRoomScript = $options?->createRoomScript ?? null;
         $this->deleteRoomScript = $options?->deleteRoomScript ?? null;
@@ -110,6 +112,9 @@ class Namespace_ extends CdkResource {
         }
         if ($this->messageLifeTimeDays != null) {
             $properties["MessageLifeTimeDays"] = $this->messageLifeTimeDays;
+        }
+        if ($this->enableBackendPostBan != null) {
+            $properties["EnableBackendPostBan"] = $this->enableBackendPostBan;
         }
         if ($this->postMessageScript != null) {
             $properties["PostMessageScript"] = $this->postMessageScript?->properties(

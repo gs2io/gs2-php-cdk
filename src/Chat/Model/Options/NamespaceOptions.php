@@ -28,6 +28,7 @@ class NamespaceOptions {
     public ?TransactionSettingV2 $transactionSettingV2;
     public ?bool $allowCreateRoom;
     public ?int $messageLifeTimeDays;
+    public ?bool $enableBackendPostBan;
     public ?ScriptSetting $postMessageScript;
     public ?ScriptSetting $createRoomScript;
     public ?ScriptSetting $deleteRoomScript;
@@ -42,6 +43,7 @@ class NamespaceOptions {
         ?TransactionSettingV2 $transactionSettingV2 = null,
         ?bool $allowCreateRoom = null,
         ?int $messageLifeTimeDays = null,
+        ?bool $enableBackendPostBan = null,
         ?ScriptSetting $postMessageScript = null,
         ?ScriptSetting $createRoomScript = null,
         ?ScriptSetting $deleteRoomScript = null,
@@ -55,6 +57,7 @@ class NamespaceOptions {
         $this->transactionSettingV2 = $transactionSettingV2;
         $this->allowCreateRoom = $allowCreateRoom;
         $this->messageLifeTimeDays = $messageLifeTimeDays;
+        $this->enableBackendPostBan = $enableBackendPostBan;
         $this->postMessageScript = $postMessageScript;
         $this->createRoomScript = $createRoomScript;
         $this->deleteRoomScript = $deleteRoomScript;
