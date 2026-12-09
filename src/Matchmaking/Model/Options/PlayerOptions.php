@@ -20,12 +20,15 @@ use Gs2Cdk\Matchmaking\Model\Attribute;
 class PlayerOptions {
     public ?array $attributes;
     public ?array $denyUserIds;
+    public ?string $blackListHashes;
     
     public function __construct(
         ?array $attributes = null,
         ?array $denyUserIds = null,
+        ?string $blackListHashes = null,
     ) {
         $this->attributes = $attributes;
         $this->denyUserIds = $denyUserIds;
+        $this->blackListHashes = $blackListHashes;
     }}
 

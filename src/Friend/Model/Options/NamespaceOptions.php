@@ -26,6 +26,7 @@ class NamespaceOptions {
     /** @deprecated */
     public ?TransactionSetting $transactionSetting;
     public ?TransactionSettingV2 $transactionSettingV2;
+    public ?bool $enableBlackListRestriction;
     public ?ScriptSetting $followScript;
     public ?ScriptSetting $unfollowScript;
     public ?ScriptSetting $sendRequestScript;
@@ -46,6 +47,7 @@ class NamespaceOptions {
         ?string $description = null,
         ?TransactionSetting $transactionSetting = null,
         ?TransactionSettingV2 $transactionSettingV2 = null,
+        ?bool $enableBlackListRestriction = null,
         ?ScriptSetting $followScript = null,
         ?ScriptSetting $unfollowScript = null,
         ?ScriptSetting $sendRequestScript = null,
@@ -65,6 +67,7 @@ class NamespaceOptions {
         $this->description = $description;
         $this->transactionSetting = $transactionSetting;
         $this->transactionSettingV2 = $transactionSettingV2;
+        $this->enableBlackListRestriction = $enableBlackListRestriction;
         $this->followScript = $followScript;
         $this->unfollowScript = $unfollowScript;
         $this->sendRequestScript = $sendRequestScript;

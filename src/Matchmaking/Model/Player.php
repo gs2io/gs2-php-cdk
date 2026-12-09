@@ -23,6 +23,7 @@ class Player {
     private string $roleName;
     private ?array $attributes = null;
     private ?array $denyUserIds = null;
+    private ?string $blackListHashes = null;
 
     public function __construct(
         string $userId,
@@ -33,6 +34,7 @@ class Player {
         $this->roleName = $roleName;
         $this->attributes = $options?->attributes ?? null;
         $this->denyUserIds = $options?->denyUserIds ?? null;
+        $this->blackListHashes = $options?->blackListHashes ?? null;
     }
 
     public function properties(
@@ -56,6 +58,9 @@ class Player {
         }
         if ($this->denyUserIds != null) {
             $properties["denyUserIds"] = $this->denyUserIds;
+        }
+        if ($this->blackListHashes != null) {
+            $properties["blackListHashes"] = $this->blackListHashes;
         }
 
         return $properties;

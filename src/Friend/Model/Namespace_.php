@@ -36,6 +36,7 @@ class Namespace_ extends CdkResource {
     /** @deprecated */
     private ?TransactionSetting $transactionSetting = null;
     private ?TransactionSettingV2 $transactionSettingV2 = null;
+    private ?bool $enableBlackListRestriction = null;
     private ?ScriptSetting $followScript = null;
     private ?ScriptSetting $unfollowScript = null;
     private ?ScriptSetting $sendRequestScript = null;
@@ -66,6 +67,7 @@ class Namespace_ extends CdkResource {
         $this->description = $options?->description ?? null;
         $this->transactionSetting = $options?->transactionSetting ?? null;
         $this->transactionSettingV2 = $options?->transactionSettingV2 ?? null;
+        $this->enableBlackListRestriction = $options?->enableBlackListRestriction ?? null;
         $this->followScript = $options?->followScript ?? null;
         $this->unfollowScript = $options?->unfollowScript ?? null;
         $this->sendRequestScript = $options?->sendRequestScript ?? null;
@@ -114,6 +116,9 @@ class Namespace_ extends CdkResource {
         if ($this->transactionSettingV2 != null) {
             $properties["TransactionSettingV2"] = $this->transactionSettingV2?->properties(
             );
+        }
+        if ($this->enableBlackListRestriction != null) {
+            $properties["EnableBlackListRestriction"] = $this->enableBlackListRestriction;
         }
         if ($this->followScript != null) {
             $properties["FollowScript"] = $this->followScript?->properties(
