@@ -19,6 +19,7 @@ namespace Gs2Cdk\Stamina\Ref;
 use Gs2Cdk\Core\Func\GetAttr;
 use Gs2Cdk\Core\Func\Join;
 use Gs2Cdk\Stamina\StampSheet\RecoverStaminaByUserId;
+use Gs2Cdk\Stamina\StampSheet\RecoverStaminaByRateByUserId;
 use Gs2Cdk\Stamina\StampSheet\RaiseMaxValueByUserId;
 use Gs2Cdk\Stamina\StampSheet\SetMaxValueByUserId;
 use Gs2Cdk\Stamina\StampSheet\SetRecoverIntervalByUserId;
@@ -53,6 +54,18 @@ class StaminaModelRef {
             $this->staminaName,
             $recoverValue,
             $ignoreBuff,
+            $userId,
+        ));
+    }
+
+    public function recoverStaminaByRate(
+        int $recoverRate,
+        ?string $userId = "#{userId}",
+    ): RecoverStaminaByRateByUserId {
+        return (new RecoverStaminaByRateByUserId(
+            $this->namespaceName,
+            $this->staminaName,
+            $recoverRate,
             $userId,
         ));
     }
