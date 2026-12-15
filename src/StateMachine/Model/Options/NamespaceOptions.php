@@ -31,6 +31,7 @@ class NamespaceOptions {
     public ?ScriptSetting $passScript;
     public ?ScriptSetting $errorScript;
     public ?int $lowestStateMachineVersion;
+    public ?bool $allowDeleteStatus;
     public ?LogSetting $logSetting;
     
     public function __construct(
@@ -42,6 +43,7 @@ class NamespaceOptions {
         ?ScriptSetting $passScript = null,
         ?ScriptSetting $errorScript = null,
         ?int $lowestStateMachineVersion = null,
+        ?bool $allowDeleteStatus = null,
         ?LogSetting $logSetting = null,
     ) {
         $this->description = $description;
@@ -52,6 +54,7 @@ class NamespaceOptions {
         $this->passScript = $passScript;
         $this->errorScript = $errorScript;
         $this->lowestStateMachineVersion = $lowestStateMachineVersion;
+        $this->allowDeleteStatus = $allowDeleteStatus;
         $this->logSetting = $logSetting;
     }}
 
