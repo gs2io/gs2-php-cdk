@@ -15,12 +15,14 @@
  * permissions and limitations under the License.
  */
 namespace Gs2Cdk\SerialKey\Model\Options;
+use Gs2Cdk\SerialKey\Model\LockoutSetting;
 use Gs2Cdk\Core\Model\TransactionSetting;
 use Gs2Cdk\SerialKey\Model\TransactionSettingV2;
 use Gs2Cdk\Core\Model\LogSetting;
 
 class NamespaceOptions {
     public ?string $description;
+    public ?LockoutSetting $lockoutSetting;
     /** @deprecated */
     public ?TransactionSetting $transactionSetting;
     public ?TransactionSettingV2 $transactionSettingV2;
@@ -28,11 +30,13 @@ class NamespaceOptions {
     
     public function __construct(
         ?string $description = null,
+        ?LockoutSetting $lockoutSetting = null,
         ?TransactionSetting $transactionSetting = null,
         ?TransactionSettingV2 $transactionSettingV2 = null,
         ?LogSetting $logSetting = null,
     ) {
         $this->description = $description;
+        $this->lockoutSetting = $lockoutSetting;
         $this->transactionSetting = $transactionSetting;
         $this->transactionSettingV2 = $transactionSettingV2;
         $this->logSetting = $logSetting;

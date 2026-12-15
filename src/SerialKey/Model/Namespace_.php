@@ -19,6 +19,7 @@ namespace Gs2Cdk\SerialKey\Model;
 use Gs2Cdk\Core\Model\CdkResource;
 use Gs2Cdk\Core\Model\Stack;
 use Gs2Cdk\Core\Func\GetAttr;
+use Gs2Cdk\SerialKey\Model\LockoutSetting;
 use Gs2Cdk\Core\Model\TransactionSetting;
 use Gs2Cdk\SerialKey\Model\TransactionSettingV2;
 use Gs2Cdk\Core\Model\LogSetting;
@@ -33,6 +34,7 @@ class Namespace_ extends CdkResource {
     private Stack $stack;
     private string $name;
     private ?string $description = null;
+    private ?LockoutSetting $lockoutSetting = null;
     /** @deprecated */
     private ?TransactionSetting $transactionSetting = null;
     private ?TransactionSettingV2 $transactionSettingV2 = null;
@@ -50,6 +52,7 @@ class Namespace_ extends CdkResource {
         $this->stack = $stack;
         $this->name = $name;
         $this->description = $options?->description ?? null;
+        $this->lockoutSetting = $options?->lockoutSetting ?? null;
         $this->transactionSetting = $options?->transactionSetting ?? null;
         $this->transactionSettingV2 = $options?->transactionSettingV2 ?? null;
         $this->logSetting = $options?->logSetting ?? null;
@@ -78,6 +81,10 @@ class Namespace_ extends CdkResource {
         }
         if ($this->description != null) {
             $properties["Description"] = $this->description;
+        }
+        if ($this->lockoutSetting != null) {
+            $properties["LockoutSetting"] = $this->lockoutSetting?->properties(
+            );
         }
         if ($this->transactionSetting != null) {
             $properties["TransactionSetting"] = $this->transactionSetting?->properties(
