@@ -30,6 +30,7 @@ use Gs2Cdk\Experience\StampSheet\AddLevelSyncCapacityByUserId;
 use Gs2Cdk\Experience\StampSheet\SetLevelSyncCapacityByUserId;
 use Gs2Cdk\Experience\StampSheet\SubExperienceByUserId;
 use Gs2Cdk\Experience\StampSheet\SubRankCapByUserId;
+use Gs2Cdk\Experience\StampSheet\DeleteStatusByUserId;
 use Gs2Cdk\Experience\StampSheet\SubLevelSyncCapacityByUserId;
 use Gs2Cdk\Experience\StampSheet\VerifyRankByUserId;
 use Gs2Cdk\Experience\StampSheet\VerifyRankCapByUserId;
@@ -191,6 +192,19 @@ class NamespaceRef {
             $experienceName,
             $propertyId,
             $rankCapValue,
+            $userId,
+        ));
+    }
+
+    public function deleteStatus(
+        string $experienceName,
+        string $propertyId,
+        ?string $userId = "#{userId}",
+    ): DeleteStatusByUserId {
+        return (new DeleteStatusByUserId(
+            $this->namespaceName,
+            $experienceName,
+            $propertyId,
             $userId,
         ));
     }

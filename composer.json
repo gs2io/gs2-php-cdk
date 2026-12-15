@@ -1,6 +1,6 @@
 {
   "name": "gs2/gs2-php-cdk",
-  "version": "1.0.166",
+  "version": "1.0.167",
   "license": "Apache-2.0",
   "require": {
     "php": ">= 8.0",
