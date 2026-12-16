@@ -38,6 +38,8 @@ class Namespace_ extends CdkResource {
     /** @deprecated */
     private ?TransactionSetting $transactionSetting = null;
     private ?TransactionSettingV2 $transactionSettingV2 = null;
+    private ?bool $enforceOnAllRequests = null;
+    private ?string $enforcementExemptSecurityPolicyId = null;
     private ?ScriptSetting $acceptVersionScript = null;
     private ?string $checkVersionTriggerScriptId = null;
     private ?LogSetting $logSetting = null;
@@ -58,6 +60,8 @@ class Namespace_ extends CdkResource {
         $this->description = $options?->description ?? null;
         $this->transactionSetting = $options?->transactionSetting ?? null;
         $this->transactionSettingV2 = $options?->transactionSettingV2 ?? null;
+        $this->enforceOnAllRequests = $options?->enforceOnAllRequests ?? null;
+        $this->enforcementExemptSecurityPolicyId = $options?->enforcementExemptSecurityPolicyId ?? null;
         $this->acceptVersionScript = $options?->acceptVersionScript ?? null;
         $this->checkVersionTriggerScriptId = $options?->checkVersionTriggerScriptId ?? null;
         $this->logSetting = $options?->logSetting ?? null;
@@ -97,6 +101,12 @@ class Namespace_ extends CdkResource {
         }
         if ($this->assumeUserId != null) {
             $properties["AssumeUserId"] = $this->assumeUserId;
+        }
+        if ($this->enforceOnAllRequests != null) {
+            $properties["EnforceOnAllRequests"] = $this->enforceOnAllRequests;
+        }
+        if ($this->enforcementExemptSecurityPolicyId != null) {
+            $properties["EnforcementExemptSecurityPolicyId"] = $this->enforcementExemptSecurityPolicyId;
         }
         if ($this->acceptVersionScript != null) {
             $properties["AcceptVersionScript"] = $this->acceptVersionScript?->properties(

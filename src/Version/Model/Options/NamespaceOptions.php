@@ -25,6 +25,8 @@ class NamespaceOptions {
     /** @deprecated */
     public ?TransactionSetting $transactionSetting;
     public ?TransactionSettingV2 $transactionSettingV2;
+    public ?bool $enforceOnAllRequests;
+    public ?string $enforcementExemptSecurityPolicyId;
     public ?ScriptSetting $acceptVersionScript;
     public ?string $checkVersionTriggerScriptId;
     public ?LogSetting $logSetting;
@@ -33,6 +35,8 @@ class NamespaceOptions {
         ?string $description = null,
         ?TransactionSetting $transactionSetting = null,
         ?TransactionSettingV2 $transactionSettingV2 = null,
+        ?bool $enforceOnAllRequests = null,
+        ?string $enforcementExemptSecurityPolicyId = null,
         ?ScriptSetting $acceptVersionScript = null,
         ?string $checkVersionTriggerScriptId = null,
         ?LogSetting $logSetting = null,
@@ -40,6 +44,8 @@ class NamespaceOptions {
         $this->description = $description;
         $this->transactionSetting = $transactionSetting;
         $this->transactionSettingV2 = $transactionSettingV2;
+        $this->enforceOnAllRequests = $enforceOnAllRequests;
+        $this->enforcementExemptSecurityPolicyId = $enforcementExemptSecurityPolicyId;
         $this->acceptVersionScript = $acceptVersionScript;
         $this->checkVersionTriggerScriptId = $checkVersionTriggerScriptId;
         $this->logSetting = $logSetting;
