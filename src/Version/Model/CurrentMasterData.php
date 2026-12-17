@@ -19,16 +19,19 @@ namespace Gs2Cdk\Version\Model;
 use Gs2Cdk\Core\Model\CdkResource;
 use Gs2Cdk\Core\Model\Stack;
 use Gs2Cdk\Version\Model\VersionModel;
+use Gs2Cdk\Version\Model\MaintenanceModel;
 
 class CurrentMasterData extends CdkResource {
     private string $version= "2019-10-09";
     private string $namespaceName;
     private array $versionModels;
+    private array $maintenanceModels;
 
     public function __construct(
         Stack $stack,
         string $namespaceName,
         array $versionModels,
+        array $maintenanceModels,
     ) {
         parent::__construct(
             "Version_CurrentVersionMaster_" . $namespaceName
@@ -36,6 +39,7 @@ class CurrentMasterData extends CdkResource {
 
         $this->namespaceName = $namespaceName;
         $this->versionModels = $versionModels;
+        $this->maintenanceModels = $maintenanceModels;
         $stack->addResource(
             $this,
         );
@@ -64,6 +68,15 @@ class CurrentMasterData extends CdkResource {
                     );
                 },
                 $this->versionModels
+            );
+        }
+        if ($this->maintenanceModels != null) {
+            $settings["maintenanceModels"] = array_map(
+                function ($v) {
+                    return $v->properties(
+                    );
+                },
+                $this->maintenanceModels
             );
         }
 

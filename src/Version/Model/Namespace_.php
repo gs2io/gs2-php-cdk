@@ -27,6 +27,7 @@ use Gs2Cdk\Core\Model\LogSetting;
 use Gs2Cdk\Version\Ref\NamespaceRef;
 use Gs2Cdk\Version\Model\CurrentMasterData;
 use Gs2Cdk\Version\Model\VersionModel;
+use Gs2Cdk\Version\Model\MaintenanceModel;
 
 use Gs2Cdk\Version\Model\Options\NamespaceOptions;
 
@@ -141,11 +142,13 @@ class Namespace_ extends CdkResource {
 
     public function masterData(
         array $versionModels,
+        array $maintenanceModels,
     ): Namespace_ {
         (new CurrentMasterData(
             $this->stack,
             $this->name,
             $versionModels,
+            $maintenanceModels,
         ))->addDependsOn(
             $this,
         );
