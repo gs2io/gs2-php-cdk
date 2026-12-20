@@ -19,6 +19,7 @@ namespace Gs2Cdk\StateMachine\Ref;
 use Gs2Cdk\Core\Func\GetAttr;
 use Gs2Cdk\Core\Func\Join;
 use Gs2Cdk\StateMachine\StampSheet\StartStateMachineByUserId;
+use Gs2Cdk\StateMachine\StampSheet\DeleteStatusByUserId;
 
 class NamespaceRef {
     private string $namespaceName;
@@ -38,6 +39,17 @@ class NamespaceRef {
             $this->namespaceName,
             $args,
             $ttl,
+            $userId,
+        ));
+    }
+
+    public function deleteStatus(
+        string $statusName,
+        ?string $userId = "#{userId}",
+    ): DeleteStatusByUserId {
+        return (new DeleteStatusByUserId(
+            $this->namespaceName,
+            $statusName,
             $userId,
         ));
     }
