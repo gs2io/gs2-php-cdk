@@ -15,13 +15,17 @@
  * permissions and limitations under the License.
  */
 namespace Gs2Cdk\SeasonRating\Model\Options;
+use Gs2Cdk\Core\Model\AcquireAction;
 
 class TierModelOptions {
     public ?string $metadata;
+    public ?array $rewardAcquireActions;
     
     public function __construct(
         ?string $metadata = null,
+        ?array $rewardAcquireActions = null,
     ) {
         $this->metadata = $metadata;
+        $this->rewardAcquireActions = $rewardAcquireActions;
     }}
 

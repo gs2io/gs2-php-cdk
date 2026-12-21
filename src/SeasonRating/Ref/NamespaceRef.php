@@ -22,6 +22,7 @@ use Gs2Cdk\SeasonRating\Ref\SeasonModelRef;
 use Gs2Cdk\SeasonRating\Ref\MasterDataObjectRef;
 use Gs2Cdk\SeasonRating\Ref\MatchSessionRef;
 use Gs2Cdk\SeasonRating\Ref\VoteRef;
+use Gs2Cdk\SeasonRating\StampSheet\MarkSeasonRewardReceivedByUserId;
 
 class NamespaceRef {
     private string $namespaceName;
@@ -38,6 +39,17 @@ class NamespaceRef {
         return (new SeasonModelRef(
             $this->namespaceName,
             $seasonName,
+        ));
+    }
+
+    public function markSeasonRewardReceived(
+        string $seasonName,
+        ?string $userId = "#{userId}",
+    ): MarkSeasonRewardReceivedByUserId {
+        return (new MarkSeasonRewardReceivedByUserId(
+            $this->namespaceName,
+            $seasonName,
+            $userId,
         ));
     }
 

@@ -15,6 +15,7 @@
  * permissions and limitations under the License.
  */
 namespace Gs2Cdk\SeasonRating\Model;
+use Gs2Cdk\Core\Model\AcquireAction;
 use Gs2Cdk\SeasonRating\Model\Options\TierModelOptions;
 
 class TierModel {
@@ -23,6 +24,7 @@ class TierModel {
     private int $minimumChangePoint;
     private int $maximumChangePoint;
     private ?string $metadata = null;
+    private ?array $rewardAcquireActions = null;
 
     public function __construct(
         int $raiseRankBonus,
@@ -36,6 +38,7 @@ class TierModel {
         $this->minimumChangePoint = $minimumChangePoint;
         $this->maximumChangePoint = $maximumChangePoint;
         $this->metadata = $options?->metadata ?? null;
+        $this->rewardAcquireActions = $options?->rewardAcquireActions ?? null;
     }
 
     public function properties(
@@ -56,6 +59,15 @@ class TierModel {
         }
         if ($this->maximumChangePoint != null) {
             $properties["maximumChangePoint"] = $this->maximumChangePoint;
+        }
+        if ($this->rewardAcquireActions != null) {
+            $properties["rewardAcquireActions"] = array_map(
+                function ($v) {
+                    return $v->properties(
+                    );
+                },
+                $this->rewardAcquireActions
+            );
         }
 
         return $properties;
