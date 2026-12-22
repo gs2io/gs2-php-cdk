@@ -15,13 +15,17 @@
  * permissions and limitations under the License.
  */
 namespace Gs2Cdk\SerialKey\Model\Options;
+use Gs2Cdk\Core\Model\AcquireAction;
 
 class CampaignModelOptions {
     public ?string $metadata;
+    public ?array $acquireActions;
     
     public function __construct(
         ?string $metadata = null,
+        ?array $acquireActions = null,
     ) {
         $this->metadata = $metadata;
+        $this->acquireActions = $acquireActions;
     }}
 

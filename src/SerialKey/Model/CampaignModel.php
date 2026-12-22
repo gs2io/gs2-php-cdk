@@ -15,12 +15,14 @@
  * permissions and limitations under the License.
  */
 namespace Gs2Cdk\SerialKey\Model;
+use Gs2Cdk\Core\Model\AcquireAction;
 use Gs2Cdk\SerialKey\Model\Options\CampaignModelOptions;
 
 class CampaignModel {
     private string $name;
     private bool $enableCampaignCode;
     private ?string $metadata = null;
+    private ?array $acquireActions = null;
 
     public function __construct(
         string $name,
@@ -30,6 +32,7 @@ class CampaignModel {
         $this->name = $name;
         $this->enableCampaignCode = $enableCampaignCode;
         $this->metadata = $options?->metadata ?? null;
+        $this->acquireActions = $options?->acquireActions ?? null;
     }
 
     public function properties(
@@ -44,6 +47,15 @@ class CampaignModel {
         }
         if ($this->enableCampaignCode != null) {
             $properties["enableCampaignCode"] = $this->enableCampaignCode;
+        }
+        if ($this->acquireActions != null) {
+            $properties["acquireActions"] = array_map(
+                function ($v) {
+                    return $v->properties(
+                    );
+                },
+                $this->acquireActions
+            );
         }
 
         return $properties;

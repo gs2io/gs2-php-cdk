@@ -22,6 +22,7 @@ use Gs2Cdk\SerialKey\Ref\CampaignModelRef;
 use Gs2Cdk\SerialKey\Ref\MasterDataObjectRef;
 use Gs2Cdk\SerialKey\StampSheet\RevertUseByUserId;
 use Gs2Cdk\SerialKey\StampSheet\IssueOnce;
+use Gs2Cdk\SerialKey\StampSheet\AcquireCampaignRewardByUserId;
 use Gs2Cdk\SerialKey\StampSheet\UseByUserId;
 use Gs2Cdk\SerialKey\StampSheet\VerifyCodeByUserId;
 
@@ -62,6 +63,17 @@ class NamespaceRef {
             $this->namespaceName,
             $campaignModelName,
             $metadata,
+        ));
+    }
+
+    public function acquireCampaignReward(
+        string $code,
+        ?string $userId = "#{userId}",
+    ): AcquireCampaignRewardByUserId {
+        return (new AcquireCampaignRewardByUserId(
+            $this->namespaceName,
+            $code,
+            $userId,
         ));
     }
 
