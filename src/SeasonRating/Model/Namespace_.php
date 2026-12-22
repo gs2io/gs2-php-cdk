@@ -21,6 +21,7 @@ use Gs2Cdk\Core\Model\Stack;
 use Gs2Cdk\Core\Func\GetAttr;
 use Gs2Cdk\Core\Model\TransactionSetting;
 use Gs2Cdk\SeasonRating\Model\TransactionSettingV2;
+use Gs2Cdk\Core\Model\NotificationSetting;
 use Gs2Cdk\Core\Model\LogSetting;
 
 use Gs2Cdk\SeasonRating\Ref\NamespaceRef;
@@ -36,6 +37,7 @@ class Namespace_ extends CdkResource {
     /** @deprecated */
     private ?TransactionSetting $transactionSetting = null;
     private ?TransactionSettingV2 $transactionSettingV2 = null;
+    private ?NotificationSetting $changeRatingNotification = null;
     private ?LogSetting $logSetting = null;
 
     public function __construct(
@@ -52,6 +54,7 @@ class Namespace_ extends CdkResource {
         $this->description = $options?->description ?? null;
         $this->transactionSetting = $options?->transactionSetting ?? null;
         $this->transactionSettingV2 = $options?->transactionSettingV2 ?? null;
+        $this->changeRatingNotification = $options?->changeRatingNotification ?? null;
         $this->logSetting = $options?->logSetting ?? null;
         $stack->addResource(
             $this,
@@ -85,6 +88,10 @@ class Namespace_ extends CdkResource {
         }
         if ($this->transactionSettingV2 != null) {
             $properties["TransactionSettingV2"] = $this->transactionSettingV2?->properties(
+            );
+        }
+        if ($this->changeRatingNotification != null) {
+            $properties["ChangeRatingNotification"] = $this->changeRatingNotification?->properties(
             );
         }
         if ($this->logSetting != null) {

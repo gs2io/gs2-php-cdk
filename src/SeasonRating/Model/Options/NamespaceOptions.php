@@ -17,6 +17,7 @@
 namespace Gs2Cdk\SeasonRating\Model\Options;
 use Gs2Cdk\Core\Model\TransactionSetting;
 use Gs2Cdk\SeasonRating\Model\TransactionSettingV2;
+use Gs2Cdk\Core\Model\NotificationSetting;
 use Gs2Cdk\Core\Model\LogSetting;
 
 class NamespaceOptions {
@@ -24,17 +25,20 @@ class NamespaceOptions {
     /** @deprecated */
     public ?TransactionSetting $transactionSetting;
     public ?TransactionSettingV2 $transactionSettingV2;
+    public ?NotificationSetting $changeRatingNotification;
     public ?LogSetting $logSetting;
     
     public function __construct(
         ?string $description = null,
         ?TransactionSetting $transactionSetting = null,
         ?TransactionSettingV2 $transactionSettingV2 = null,
+        ?NotificationSetting $changeRatingNotification = null,
         ?LogSetting $logSetting = null,
     ) {
         $this->description = $description;
         $this->transactionSetting = $transactionSetting;
         $this->transactionSettingV2 = $transactionSettingV2;
+        $this->changeRatingNotification = $changeRatingNotification;
         $this->logSetting = $logSetting;
     }}
 
