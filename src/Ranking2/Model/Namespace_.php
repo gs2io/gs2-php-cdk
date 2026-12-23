@@ -21,6 +21,7 @@ use Gs2Cdk\Core\Model\Stack;
 use Gs2Cdk\Core\Func\GetAttr;
 use Gs2Cdk\Core\Model\TransactionSetting;
 use Gs2Cdk\Ranking2\Model\TransactionSettingV2;
+use Gs2Cdk\Core\Model\ScriptSetting;
 use Gs2Cdk\Core\Model\LogSetting;
 
 use Gs2Cdk\Ranking2\Ref\NamespaceRef;
@@ -38,6 +39,9 @@ class Namespace_ extends CdkResource {
     /** @deprecated */
     private ?TransactionSetting $transactionSetting = null;
     private ?TransactionSettingV2 $transactionSettingV2 = null;
+    private ?ScriptSetting $putGlobalRankingScoreScript = null;
+    private ?ScriptSetting $putClusterRankingScoreScript = null;
+    private ?ScriptSetting $putSubscribeRankingScoreScript = null;
     private ?LogSetting $logSetting = null;
 
     public function __construct(
@@ -54,6 +58,9 @@ class Namespace_ extends CdkResource {
         $this->description = $options?->description ?? null;
         $this->transactionSetting = $options?->transactionSetting ?? null;
         $this->transactionSettingV2 = $options?->transactionSettingV2 ?? null;
+        $this->putGlobalRankingScoreScript = $options?->putGlobalRankingScoreScript ?? null;
+        $this->putClusterRankingScoreScript = $options?->putClusterRankingScoreScript ?? null;
+        $this->putSubscribeRankingScoreScript = $options?->putSubscribeRankingScoreScript ?? null;
         $this->logSetting = $options?->logSetting ?? null;
         $stack->addResource(
             $this,
@@ -87,6 +94,18 @@ class Namespace_ extends CdkResource {
         }
         if ($this->transactionSettingV2 != null) {
             $properties["TransactionSettingV2"] = $this->transactionSettingV2?->properties(
+            );
+        }
+        if ($this->putGlobalRankingScoreScript != null) {
+            $properties["PutGlobalRankingScoreScript"] = $this->putGlobalRankingScoreScript?->properties(
+            );
+        }
+        if ($this->putClusterRankingScoreScript != null) {
+            $properties["PutClusterRankingScoreScript"] = $this->putClusterRankingScoreScript?->properties(
+            );
+        }
+        if ($this->putSubscribeRankingScoreScript != null) {
+            $properties["PutSubscribeRankingScoreScript"] = $this->putSubscribeRankingScoreScript?->properties(
             );
         }
         if ($this->logSetting != null) {

@@ -17,6 +17,7 @@
 namespace Gs2Cdk\Ranking2\Model\Options;
 use Gs2Cdk\Core\Model\TransactionSetting;
 use Gs2Cdk\Ranking2\Model\TransactionSettingV2;
+use Gs2Cdk\Core\Model\ScriptSetting;
 use Gs2Cdk\Core\Model\LogSetting;
 
 class NamespaceOptions {
@@ -24,17 +25,26 @@ class NamespaceOptions {
     /** @deprecated */
     public ?TransactionSetting $transactionSetting;
     public ?TransactionSettingV2 $transactionSettingV2;
+    public ?ScriptSetting $putGlobalRankingScoreScript;
+    public ?ScriptSetting $putClusterRankingScoreScript;
+    public ?ScriptSetting $putSubscribeRankingScoreScript;
     public ?LogSetting $logSetting;
     
     public function __construct(
         ?string $description = null,
         ?TransactionSetting $transactionSetting = null,
         ?TransactionSettingV2 $transactionSettingV2 = null,
+        ?ScriptSetting $putGlobalRankingScoreScript = null,
+        ?ScriptSetting $putClusterRankingScoreScript = null,
+        ?ScriptSetting $putSubscribeRankingScoreScript = null,
         ?LogSetting $logSetting = null,
     ) {
         $this->description = $description;
         $this->transactionSetting = $transactionSetting;
         $this->transactionSettingV2 = $transactionSettingV2;
+        $this->putGlobalRankingScoreScript = $putGlobalRankingScoreScript;
+        $this->putClusterRankingScoreScript = $putClusterRankingScoreScript;
+        $this->putSubscribeRankingScoreScript = $putSubscribeRankingScoreScript;
         $this->logSetting = $logSetting;
     }}
 
