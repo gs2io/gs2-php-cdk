@@ -61,10 +61,12 @@ class NamespaceRef {
     }
 
     public function deleteProgress(
+        ?string $transactionId = null,
         ?string $userId = "#{userId}",
     ): DeleteProgressByUserId {
         return (new DeleteProgressByUserId(
             $this->namespaceName,
+            $transactionId,
             $userId,
         ));
     }

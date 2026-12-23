@@ -24,11 +24,13 @@ class DeleteProgressByUserId extends ConsumeAction {
 
     public function __construct(
         string $namespaceName,
+        ?string $progressName = null,
         ?string $userId = "#{userId}",
     ) {
         $properties = [];
 
         $properties["namespaceName"] = $namespaceName;
+        $properties["progressName"] = $progressName;
         $properties["userId"] = $userId;
 
         parent::__construct(
