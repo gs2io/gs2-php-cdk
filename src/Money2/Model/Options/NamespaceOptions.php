@@ -35,6 +35,7 @@ class NamespaceOptions {
     public ?string $renewScript;
     public ?string $unsubscribeScript;
     public ?ScriptSetting $takeOverScript;
+    public ?string $refundScript;
     public ?NotificationSetting $changeSubscriptionStatusNotification;
     public ?LogSetting $logSetting;
     
@@ -49,6 +50,7 @@ class NamespaceOptions {
         ?string $renewScript = null,
         ?string $unsubscribeScript = null,
         ?ScriptSetting $takeOverScript = null,
+        ?string $refundScript = null,
         ?NotificationSetting $changeSubscriptionStatusNotification = null,
         ?LogSetting $logSetting = null,
     ) {
@@ -62,6 +64,7 @@ class NamespaceOptions {
         $this->renewScript = $renewScript;
         $this->unsubscribeScript = $unsubscribeScript;
         $this->takeOverScript = $takeOverScript;
+        $this->refundScript = $refundScript;
         $this->changeSubscriptionStatusNotification = $changeSubscriptionStatusNotification;
         $this->logSetting = $logSetting;
     }}

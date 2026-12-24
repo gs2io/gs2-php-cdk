@@ -51,6 +51,7 @@ class Namespace_ extends CdkResource {
     private ?string $renewScript = null;
     private ?string $unsubscribeScript = null;
     private ?ScriptSetting $takeOverScript = null;
+    private ?string $refundScript = null;
     private ?NotificationSetting $changeSubscriptionStatusNotification = null;
     private ?LogSetting $logSetting = null;
 
@@ -81,6 +82,7 @@ class Namespace_ extends CdkResource {
         $this->renewScript = $options?->renewScript ?? null;
         $this->unsubscribeScript = $options?->unsubscribeScript ?? null;
         $this->takeOverScript = $options?->takeOverScript ?? null;
+        $this->refundScript = $options?->refundScript ?? null;
         $this->changeSubscriptionStatusNotification = $options?->changeSubscriptionStatusNotification ?? null;
         $this->logSetting = $options?->logSetting ?? null;
         $stack->addResource(
@@ -151,6 +153,9 @@ class Namespace_ extends CdkResource {
         if ($this->takeOverScript != null) {
             $properties["TakeOverScript"] = $this->takeOverScript?->properties(
             );
+        }
+        if ($this->refundScript != null) {
+            $properties["RefundScript"] = $this->refundScript;
         }
         if ($this->changeSubscriptionStatusNotification != null) {
             $properties["ChangeSubscriptionStatusNotification"] = $this->changeSubscriptionStatusNotification?->properties(
