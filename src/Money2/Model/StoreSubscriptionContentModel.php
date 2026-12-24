@@ -21,12 +21,14 @@ use Gs2Cdk\Money2\Model\Options\StoreSubscriptionContentModelOptions;
 use Gs2Cdk\Money2\Model\Options\StoreSubscriptionContentModelTriggerExtendModeIsJustOptions;
 use Gs2Cdk\Money2\Model\Options\StoreSubscriptionContentModelTriggerExtendModeIsRollupHourOptions;
 use Gs2Cdk\Money2\Model\Enums\StoreSubscriptionContentModelTriggerExtendMode;
+use Gs2Cdk\Money2\Model\Enums\StoreSubscriptionContentModelTriggerStartMode;
 
 class StoreSubscriptionContentModel {
     private string $name;
     private string $scheduleNamespaceId;
     private string $triggerName;
     private StoreSubscriptionContentModelTriggerExtendMode $triggerExtendMode;
+    private StoreSubscriptionContentModelTriggerStartMode $triggerStartMode;
     private int $reallocateSpanDays;
     private ?string $metadata = null;
     private ?int $rollupHour = null;
@@ -38,6 +40,7 @@ class StoreSubscriptionContentModel {
         string $scheduleNamespaceId,
         string $triggerName,
         StoreSubscriptionContentModelTriggerExtendMode $triggerExtendMode,
+        StoreSubscriptionContentModelTriggerStartMode $triggerStartMode,
         int $reallocateSpanDays,
         ?StoreSubscriptionContentModelOptions $options = null,
     ) {
@@ -45,6 +48,7 @@ class StoreSubscriptionContentModel {
         $this->scheduleNamespaceId = $scheduleNamespaceId;
         $this->triggerName = $triggerName;
         $this->triggerExtendMode = $triggerExtendMode;
+        $this->triggerStartMode = $triggerStartMode;
         $this->reallocateSpanDays = $reallocateSpanDays;
         $this->metadata = $options?->metadata ?? null;
         $this->rollupHour = $options?->rollupHour ?? null;
@@ -56,6 +60,7 @@ class StoreSubscriptionContentModel {
         string $name,
         string $scheduleNamespaceId,
         string $triggerName,
+        StoreSubscriptionContentModelTriggerStartMode $triggerStartMode,
         int $reallocateSpanDays,
         ?StoreSubscriptionContentModelTriggerExtendModeIsJustOptions $options = null,
     ): StoreSubscriptionContentModel {
@@ -64,6 +69,7 @@ class StoreSubscriptionContentModel {
             $scheduleNamespaceId,
             $triggerName,
             StoreSubscriptionContentModelTriggerExtendMode::JUST,
+            $triggerStartMode,
             $reallocateSpanDays,
             new StoreSubscriptionContentModelOptions(
                 metadata: $options?->metadata,
@@ -77,6 +83,7 @@ class StoreSubscriptionContentModel {
         string $name,
         string $scheduleNamespaceId,
         string $triggerName,
+        StoreSubscriptionContentModelTriggerStartMode $triggerStartMode,
         int $reallocateSpanDays,
         int $rollupHour,
         ?StoreSubscriptionContentModelTriggerExtendModeIsRollupHourOptions $options = null,
@@ -86,6 +93,7 @@ class StoreSubscriptionContentModel {
             $scheduleNamespaceId,
             $triggerName,
             StoreSubscriptionContentModelTriggerExtendMode::ROLLUP_HOUR,
+            $triggerStartMode,
             $reallocateSpanDays,
             new StoreSubscriptionContentModelOptions(
                 rollupHour: $rollupHour,
@@ -118,6 +126,10 @@ class StoreSubscriptionContentModel {
         }
         if ($this->rollupHour != null) {
             $properties["rollupHour"] = $this->rollupHour;
+        }
+        if ($this->triggerStartMode != null) {
+            $properties["triggerStartMode"] = $this->triggerStartMode?->toString(
+            );
         }
         if ($this->reallocateSpanDays != null) {
             $properties["reallocateSpanDays"] = $this->reallocateSpanDays;

@@ -23,6 +23,7 @@ use Gs2Cdk\Ranking2\Ref\SubscribeRankingModelRef;
 use Gs2Cdk\Ranking2\Ref\ClusterRankingModelRef;
 use Gs2Cdk\Ranking2\Ref\MasterDataObjectRef;
 use Gs2Cdk\Ranking2\Ref\IgnoreUsersRef;
+use Gs2Cdk\Ranking2\Ref\RankingResetsRef;
 use Gs2Cdk\Ranking2\StampSheet\DeleteGlobalRankingReceivedRewardByUserId;
 use Gs2Cdk\Ranking2\StampSheet\DeleteClusterRankingReceivedRewardByUserId;
 use Gs2Cdk\Ranking2\StampSheet\CreateGlobalRankingReceivedRewardByUserId;

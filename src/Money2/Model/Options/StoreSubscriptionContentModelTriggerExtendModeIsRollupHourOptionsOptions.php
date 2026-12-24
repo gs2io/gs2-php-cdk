@@ -18,6 +18,7 @@ namespace Gs2Cdk\Money2\Model\Options;
 use Gs2Cdk\Money2\Model\AppleAppStoreSubscriptionContent;
 use Gs2Cdk\Money2\Model\GooglePlaySubscriptionContent;
 use Gs2Cdk\Money2\Model\Enums\StoreSubscriptionContentModelTriggerExtendMode;
+use Gs2Cdk\Money2\Model\Enums\StoreSubscriptionContentModelTriggerStartMode;
 
 class StoreSubscriptionContentModelTriggerExtendModeIsRollupHourOptions {
     public ?string $metadata;
