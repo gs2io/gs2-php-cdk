@@ -23,6 +23,7 @@ use Gs2Cdk\Core\Model\TransactionSetting;
 use Gs2Cdk\Account\Model\TransactionSettingV2;
 use Gs2Cdk\Core\Model\ScriptSetting;
 use Gs2Cdk\Account\Model\AccountDeletionSetting;
+use Gs2Cdk\Account\Model\RevocationSetting;
 use Gs2Cdk\Core\Model\LogSetting;
 
 use Gs2Cdk\Account\Ref\NamespaceRef;
@@ -50,6 +51,7 @@ class Namespace_ extends CdkResource {
     private ?ScriptSetting $requestDeletionScript = null;
     private ?ScriptSetting $cancelDeletionScript = null;
     private ?ScriptSetting $executeDeletionScript = null;
+    private ?RevocationSetting $revocationSetting = null;
     private ?LogSetting $logSetting = null;
 
     public function __construct(
@@ -78,6 +80,7 @@ class Namespace_ extends CdkResource {
         $this->requestDeletionScript = $options?->requestDeletionScript ?? null;
         $this->cancelDeletionScript = $options?->cancelDeletionScript ?? null;
         $this->executeDeletionScript = $options?->executeDeletionScript ?? null;
+        $this->revocationSetting = $options?->revocationSetting ?? null;
         $this->logSetting = $options?->logSetting ?? null;
         $stack->addResource(
             $this,
@@ -157,6 +160,10 @@ class Namespace_ extends CdkResource {
         }
         if ($this->executeDeletionScript != null) {
             $properties["ExecuteDeletionScript"] = $this->executeDeletionScript?->properties(
+            );
+        }
+        if ($this->revocationSetting != null) {
+            $properties["RevocationSetting"] = $this->revocationSetting?->properties(
             );
         }
         if ($this->logSetting != null) {

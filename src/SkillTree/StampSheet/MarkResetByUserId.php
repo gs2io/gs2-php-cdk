@@ -25,12 +25,14 @@ class MarkResetByUserId extends ConsumeAction {
     public function __construct(
         string $namespaceName,
         string $propertyId,
+        ?int $expectedRevision = null,
         ?string $userId = "#{userId}",
     ) {
         $properties = [];
 
         $properties["namespaceName"] = $namespaceName;
         $properties["propertyId"] = $propertyId;
+        $properties["expectedRevision"] = $expectedRevision;
         $properties["userId"] = $userId;
 
         parent::__construct(

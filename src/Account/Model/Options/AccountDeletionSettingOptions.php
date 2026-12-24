@@ -19,8 +19,11 @@ use Gs2Cdk\Account\Model\Enums\AccountDeletionSettingLoginDuringGracePeriod;
 use Gs2Cdk\Account\Model\Enums\AccountDeletionSettingCleanUserDataScope;
 
 class AccountDeletionSettingOptions {
+    public ?bool $allowImmediateDeletion;
     
     public function __construct(
+        ?bool $allowImmediateDeletion = null,
     ) {
+        $this->allowImmediateDeletion = $allowImmediateDeletion;
     }}
 

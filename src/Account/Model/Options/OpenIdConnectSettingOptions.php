@@ -18,6 +18,7 @@ namespace Gs2Cdk\Account\Model\Options;
 use Gs2Cdk\Account\Model\ScopeValue;
 
 class OpenIdConnectSettingOptions {
+    public ?array $allowedClientIds;
     public ?string $clientSecret;
     public ?string $appleTeamId;
     public ?string $appleKeyId;
@@ -27,6 +28,7 @@ class OpenIdConnectSettingOptions {
     public ?array $additionalReturnValues;
     
     public function __construct(
+        ?array $allowedClientIds = null,
         ?string $clientSecret = null,
         ?string $appleTeamId = null,
         ?string $appleKeyId = null,
@@ -35,6 +37,7 @@ class OpenIdConnectSettingOptions {
         ?array $additionalScopeValues = null,
         ?array $additionalReturnValues = null,
     ) {
+        $this->allowedClientIds = $allowedClientIds;
         $this->clientSecret = $clientSecret;
         $this->appleTeamId = $appleTeamId;
         $this->appleKeyId = $appleKeyId;

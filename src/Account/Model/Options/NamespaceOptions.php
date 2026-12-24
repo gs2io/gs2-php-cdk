@@ -19,6 +19,7 @@ use Gs2Cdk\Core\Model\TransactionSetting;
 use Gs2Cdk\Account\Model\TransactionSettingV2;
 use Gs2Cdk\Core\Model\ScriptSetting;
 use Gs2Cdk\Account\Model\AccountDeletionSetting;
+use Gs2Cdk\Account\Model\RevocationSetting;
 use Gs2Cdk\Core\Model\LogSetting;
 
 class NamespaceOptions {
@@ -38,6 +39,7 @@ class NamespaceOptions {
     public ?ScriptSetting $requestDeletionScript;
     public ?ScriptSetting $cancelDeletionScript;
     public ?ScriptSetting $executeDeletionScript;
+    public ?RevocationSetting $revocationSetting;
     public ?LogSetting $logSetting;
     
     public function __construct(
@@ -56,6 +58,7 @@ class NamespaceOptions {
         ?ScriptSetting $requestDeletionScript = null,
         ?ScriptSetting $cancelDeletionScript = null,
         ?ScriptSetting $executeDeletionScript = null,
+        ?RevocationSetting $revocationSetting = null,
         ?LogSetting $logSetting = null,
     ) {
         $this->description = $description;
@@ -73,6 +76,7 @@ class NamespaceOptions {
         $this->requestDeletionScript = $requestDeletionScript;
         $this->cancelDeletionScript = $cancelDeletionScript;
         $this->executeDeletionScript = $executeDeletionScript;
+        $this->revocationSetting = $revocationSetting;
         $this->logSetting = $logSetting;
     }}
 

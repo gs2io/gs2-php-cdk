@@ -23,6 +23,7 @@ class AccountDeletionSetting {
     private int $gracePeriodMinutes;
     private AccountDeletionSettingLoginDuringGracePeriod $loginDuringGracePeriod;
     private AccountDeletionSettingCleanUserDataScope $cleanUserDataScope;
+    private ?bool $allowImmediateDeletion = null;
 
     public function __construct(
         int $gracePeriodMinutes,
@@ -33,6 +34,7 @@ class AccountDeletionSetting {
         $this->gracePeriodMinutes = $gracePeriodMinutes;
         $this->loginDuringGracePeriod = $loginDuringGracePeriod;
         $this->cleanUserDataScope = $cleanUserDataScope;
+        $this->allowImmediateDeletion = $options?->allowImmediateDeletion ?? null;
     }
 
     public function properties(
@@ -49,6 +51,9 @@ class AccountDeletionSetting {
         if ($this->cleanUserDataScope != null) {
             $properties["cleanUserDataScope"] = $this->cleanUserDataScope?->toString(
             );
+        }
+        if ($this->allowImmediateDeletion != null) {
+            $properties["allowImmediateDeletion"] = $this->allowImmediateDeletion;
         }
 
         return $properties;

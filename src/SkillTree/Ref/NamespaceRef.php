@@ -59,11 +59,13 @@ class NamespaceRef {
 
     public function markReset(
         string $propertyId,
+        ?int $expectedRevision = null,
         ?string $userId = "#{userId}",
     ): MarkResetByUserId {
         return (new MarkResetByUserId(
             $this->namespaceName,
             $propertyId,
+            $expectedRevision,
             $userId,
         ));
     }

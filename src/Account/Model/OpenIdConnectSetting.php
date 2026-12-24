@@ -21,6 +21,7 @@ use Gs2Cdk\Account\Model\Options\OpenIdConnectSettingOptions;
 class OpenIdConnectSetting {
     private string $configurationPath;
     private string $clientId;
+    private ?array $allowedClientIds = null;
     private ?string $clientSecret = null;
     private ?string $appleTeamId = null;
     private ?string $appleKeyId = null;
@@ -36,6 +37,7 @@ class OpenIdConnectSetting {
     ) {
         $this->configurationPath = $configurationPath;
         $this->clientId = $clientId;
+        $this->allowedClientIds = $options?->allowedClientIds ?? null;
         $this->clientSecret = $options?->clientSecret ?? null;
         $this->appleTeamId = $options?->appleTeamId ?? null;
         $this->appleKeyId = $options?->appleKeyId ?? null;
@@ -54,6 +56,9 @@ class OpenIdConnectSetting {
         }
         if ($this->clientId != null) {
             $properties["clientId"] = $this->clientId;
+        }
+        if ($this->allowedClientIds != null) {
+            $properties["allowedClientIds"] = $this->allowedClientIds;
         }
         if ($this->clientSecret != null) {
             $properties["clientSecret"] = $this->clientSecret;
