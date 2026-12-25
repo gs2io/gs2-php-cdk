@@ -29,6 +29,7 @@ class Namespace_ extends CdkResource {
     private Stack $stack;
     private string $name;
     private ?string $description = null;
+    private ?int $maxPatternCount = null;
     private ?LogSetting $logSetting = null;
 
     public function __construct(
@@ -43,6 +44,7 @@ class Namespace_ extends CdkResource {
         $this->stack = $stack;
         $this->name = $name;
         $this->description = $options?->description ?? null;
+        $this->maxPatternCount = $options?->maxPatternCount ?? null;
         $this->logSetting = $options?->logSetting ?? null;
         $stack->addResource(
             $this,
@@ -69,6 +71,9 @@ class Namespace_ extends CdkResource {
         }
         if ($this->description != null) {
             $properties["Description"] = $this->description;
+        }
+        if ($this->maxPatternCount != null) {
+            $properties["MaxPatternCount"] = $this->maxPatternCount;
         }
         if ($this->logSetting != null) {
             $properties["LogSetting"] = $this->logSetting?->properties(

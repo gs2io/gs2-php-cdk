@@ -19,13 +19,16 @@ use Gs2Cdk\Core\Model\LogSetting;
 
 class NamespaceOptions {
     public ?string $description;
+    public ?int $maxPatternCount;
     public ?LogSetting $logSetting;
     
     public function __construct(
         ?string $description = null,
+        ?int $maxPatternCount = null,
         ?LogSetting $logSetting = null,
     ) {
         $this->description = $description;
+        $this->maxPatternCount = $maxPatternCount;
         $this->logSetting = $logSetting;
     }}
 
