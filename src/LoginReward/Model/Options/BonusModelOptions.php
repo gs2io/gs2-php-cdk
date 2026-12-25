@@ -21,6 +21,7 @@ use Gs2Cdk\Core\Model\VerifyAction;
 use Gs2Cdk\Core\Model\ConsumeAction;
 use Gs2Cdk\LoginReward\Model\Enums\BonusModelMode;
 use Gs2Cdk\LoginReward\Model\Enums\BonusModelRepeat;
+use Gs2Cdk\LoginReward\Model\Enums\BonusModelResetOnMissedDay;
 use Gs2Cdk\LoginReward\Model\Enums\BonusModelMissedReceiveRelief;
 
 class BonusModelOptions {
@@ -28,6 +29,7 @@ class BonusModelOptions {
     public ?string $periodEventId;
     public ?int $resetHour;
     public ?BonusModelRepeat $repeat;
+    public ?BonusModelResetOnMissedDay $resetOnMissedDay;
     public ?array $rewards;
     public ?array $missedReceiveReliefVerifyActions;
     public ?array $missedReceiveReliefConsumeActions;
@@ -37,6 +39,7 @@ class BonusModelOptions {
         ?string $periodEventId = null,
         ?int $resetHour = null,
         ?BonusModelRepeat $repeat = null,
+        ?BonusModelResetOnMissedDay $resetOnMissedDay = null,
         ?array $rewards = null,
         ?array $missedReceiveReliefVerifyActions = null,
         ?array $missedReceiveReliefConsumeActions = null,
@@ -45,6 +48,7 @@ class BonusModelOptions {
         $this->periodEventId = $periodEventId;
         $this->resetHour = $resetHour;
         $this->repeat = $repeat;
+        $this->resetOnMissedDay = $resetOnMissedDay;
         $this->rewards = $rewards;
         $this->missedReceiveReliefVerifyActions = $missedReceiveReliefVerifyActions;
         $this->missedReceiveReliefConsumeActions = $missedReceiveReliefConsumeActions;

@@ -26,6 +26,7 @@ use Gs2Cdk\LoginReward\Model\Options\BonusModelMissedReceiveReliefIsEnabledOptio
 use Gs2Cdk\LoginReward\Model\Options\BonusModelMissedReceiveReliefIsDisabledOptions;
 use Gs2Cdk\LoginReward\Model\Enums\BonusModelMode;
 use Gs2Cdk\LoginReward\Model\Enums\BonusModelRepeat;
+use Gs2Cdk\LoginReward\Model\Enums\BonusModelResetOnMissedDay;
 use Gs2Cdk\LoginReward\Model\Enums\BonusModelMissedReceiveRelief;
 
 class BonusModel {
@@ -36,6 +37,7 @@ class BonusModel {
     private ?string $periodEventId = null;
     private ?int $resetHour = null;
     private ?BonusModelRepeat $repeat = null;
+    private ?BonusModelResetOnMissedDay $resetOnMissedDay = null;
     private ?array $rewards = null;
     private ?array $missedReceiveReliefVerifyActions = null;
     private ?array $missedReceiveReliefConsumeActions = null;
@@ -53,6 +55,7 @@ class BonusModel {
         $this->periodEventId = $options?->periodEventId ?? null;
         $this->resetHour = $options?->resetHour ?? null;
         $this->repeat = $options?->repeat ?? null;
+        $this->resetOnMissedDay = $options?->resetOnMissedDay ?? null;
         $this->rewards = $options?->rewards ?? null;
         $this->missedReceiveReliefVerifyActions = $options?->missedReceiveReliefVerifyActions ?? null;
         $this->missedReceiveReliefConsumeActions = $options?->missedReceiveReliefConsumeActions ?? null;
@@ -81,6 +84,7 @@ class BonusModel {
         string $name,
         BonusModelMissedReceiveRelief $missedReceiveRelief,
         BonusModelRepeat $repeat,
+        BonusModelResetOnMissedDay $resetOnMissedDay,
         ?BonusModelModeIsStreamingOptions $options = null,
     ): BonusModel {
         return (new BonusModel(
@@ -89,6 +93,7 @@ class BonusModel {
             $missedReceiveRelief,
             new BonusModelOptions(
                 repeat: $repeat,
+                resetOnMissedDay: $resetOnMissedDay,
                 metadata: $options?->metadata,
                 periodEventId: $options?->periodEventId,
                 rewards: $options?->rewards,
@@ -158,6 +163,10 @@ class BonusModel {
         }
         if ($this->repeat != null) {
             $properties["repeat"] = $this->repeat?->toString(
+            );
+        }
+        if ($this->resetOnMissedDay != null) {
+            $properties["resetOnMissedDay"] = $this->resetOnMissedDay?->toString(
             );
         }
         if ($this->rewards != null) {

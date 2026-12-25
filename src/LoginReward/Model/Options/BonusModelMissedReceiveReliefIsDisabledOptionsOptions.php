@@ -21,6 +21,7 @@ use Gs2Cdk\Core\Model\VerifyAction;
 use Gs2Cdk\Core\Model\ConsumeAction;
 use Gs2Cdk\LoginReward\Model\Enums\BonusModelMode;
 use Gs2Cdk\LoginReward\Model\Enums\BonusModelRepeat;
+use Gs2Cdk\LoginReward\Model\Enums\BonusModelResetOnMissedDay;
 use Gs2Cdk\LoginReward\Model\Enums\BonusModelMissedReceiveRelief;
 
 class BonusModelMissedReceiveReliefIsDisabledOptions {
